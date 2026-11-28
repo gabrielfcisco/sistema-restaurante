@@ -1,5 +1,9 @@
 # Contratos da API — Sprint 01
 
+## Sprint 5 — preparação
+
+Critérios, decisões e propostas de consultas de comandas e desempenho estão em [sprint-05.md](sprint-05.md). Não há novos endpoints nesta preparação. Preservar as rotas de produtos implementadas em 26/11; exigência de preço maior que zero e snapshots de categoria/setor ainda serão implementados. Não tratar as propostas do documento como contratos disponíveis.
+
 ## Sprint 4 — contratos implementados
 
 US-20/22/23/24/25/26 estão implementadas. Contratos finais, códigos de conflito, versões da pré-conta, taxas, SSE, confirmação de recebimento e migration estão em [Sprint 4 — entrega funcional](sprint-04.md#entrega-funcional--25112026). A tabela de contratos finais desse documento é a referência destas rotas. Caixa/administração/garçom são exclusivos da rede interna; fechamento da mesa exige sua própria sessão. Pagamento finaliza somente uma comanda e libera mesa só após a última ativa. Nenhum valor/total enviado na chamada de pagamento é aceito.

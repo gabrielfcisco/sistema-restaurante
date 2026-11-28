@@ -1,5 +1,7 @@
 # Sistema de restaurante — Grupo 9
 
+**Sprint 5 em preparação — 28/11/2026:** US-27/28/29/30, 48 pontos, na branch `sprint-05`. [Critérios, decisões e tarefas](docs/sprint-05.md) e [referências visuais](docs/figma-sprint-05.md). Reutiliza gestão de produtos; planeja comandas abertas e desempenho de produtos na Administração. Esta preparação não adiciona funcionalidades ou migrations.
+
 **Sprint 4 finalizada em 26/11/2026:** US-20/22/23/24/25/26 (50 pontos), com produtos/setor, fechamento, caixa, pré-conta, taxas, pagamentos e liberação da mesa. Consulte [contratos, migration e execução](docs/sprint-04.md#entrega-funcional--25112026).
 
 **Sprint 3 integrada.** Cozinha e bar avançam o preparo até PRONTO. O garçom recebe chamados e retirada, confirma a entrega e consulta o consumo por mesa/comanda. O cliente acompanha os pedidos, chama o garçom e consulta o extrato da própria comanda. A administração gerencia categorias persistidas.

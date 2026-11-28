@@ -1,5 +1,9 @@
 # Arquitetura
 
+## Preparação da Sprint 5
+
+US-27/28/29/30 reutilizam Administração e API comum. Produtos já possui edição; novas consultas previstas são comandas abertas e desempenho por produto. Critérios e decisões em [sprint-05.md](sprint-05.md). Não criar workspaces ou serviços independentes. O relatório futuro usa pagamentos e snapshots históricos de itens; a preparação não muda persistência ou endpoints.
+
 Integração da Sprint 3: garçom recebe retirada e chamados pela mesma conexão SSE, mesa usa eventos autenticados por comanda e consulta extrato, administração gerencia categorias persistidas. Cozinha/bar e garçom reutilizam o serviço transacional de status.
 
 ## Decisão

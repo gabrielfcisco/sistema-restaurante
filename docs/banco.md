@@ -1,5 +1,9 @@
 # Banco — Sprint 01
 
+## Sprint 5 — alteração planejada, ainda não implementada
+
+Conforme [sprint-05.md](sprint-05.md), novos itens deverão preservar categoria (chave/nome) e setor junto aos snapshots existentes de nome/preço. Será necessária migration incremental com campos anuláveis; registros antigos ficam sem classificação histórica, exibidos como “Histórico não registrado”, sem backfill pelo cadastro atual. Nenhuma migration foi criada/aplicada nesta preparação. Relatório futuro considera comandas pagas pela data do pagamento.
+
 ## Sprint 4 — persistência
 
 Migration incremental `20261125000000_fechamento_pagamento`: `Comanda.formaPagamento` e horário da solicitação, `PreConta` com documento JSON imutável por emissão, `Cobranca` única por pré-conta e `Pagamento` único por comanda/versão, com valor Decimal(14,2), forma e data. Sem backfill financeiro. `PAGA` indica quitação; `FECHADA` continua encerramento manual legado. Transação com lock de mesa registra pagamento, revoga apenas suas sessões, libera só seu cartão e, após a última comanda ativa, libera mesa/cancela chamados. Critérios e execução em [sprint-04.md](sprint-04.md). Não foi migrado o banco do grupo.

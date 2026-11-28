@@ -1,5 +1,9 @@
 # Categorias — US-19
 
+## Sprint 5 — preparação atual
+
+Consultar `docs/sprint-05.md` na raiz antes de trabalhar em US-27/28/29/30. `produtos.ts` já implementa gestão completa; reaproveitar. Comandas abertas e desempenho serão consultas da administração. Classificação de relatório vem de snapshots históricos de novos itens; não reconstruir legado pelo Produto. A preparação não implementa rotas. Decisões de Sprint 5 e ajustes de 26/11 prevalecem sobre restrições históricas abaixo.
+
 **Estado em 25/11/2026:** US-20/22/23/24/25/26 implementadas. O estado e contratos finais ao fim de `docs/sprint-04.md` (na raiz) prevalecem sobre as notas históricas de preparação abaixo. Preservar as regras e restrições de escopo.
 
 API comum, sem login, somente na rede interna. IDs de categorias são textos estáveis; nome editável obrigatório e aparado, com unicidade protegida pela collation `utf8mb4_unicode_ci` no banco. Não excluir categorias/produtos/histórico. Inativação deve continuar impedindo catálogo e confirmação de novos itens. Preserve a serialização com a confirmação de pedidos.
