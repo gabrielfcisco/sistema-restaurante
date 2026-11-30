@@ -1,8 +1,8 @@
 # Banco — Sprint 01
 
-## Sprint 5 — alteração planejada, ainda não implementada
+## Sprint 5 — classificação histórica de produtos
 
-Conforme [sprint-05.md](sprint-05.md), novos itens deverão preservar categoria (chave/nome) e setor junto aos snapshots existentes de nome/preço. Será necessária migration incremental com campos anuláveis; registros antigos ficam sem classificação histórica, exibidos como “Histórico não registrado”, sem backfill pelo cadastro atual. Nenhuma migration foi criada/aplicada nesta preparação. Relatório futuro considera comandas pagas pela data do pagamento.
+Conforme [sprint-05.md](sprint-05.md), a migration incremental `20261130000000_sprint5_historico_produtos` adiciona categoria histórica (chave/nome) e setor anuláveis em `ItemPedido`, além de índice em `Pagamento.pagoEm`. Novos itens recebem classificação na confirmação. Itens anteriores não têm backfill e aparecem como “Histórico não registrado”. A migration foi criada, mas não foi aplicada a nenhum banco. O relatório considera comandas pagas pela data do pagamento.
 
 ## Sprint 4 — persistência
 

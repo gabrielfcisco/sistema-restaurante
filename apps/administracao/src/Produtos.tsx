@@ -3,7 +3,7 @@ import { createApiClient } from '@restaurante/api-client';
 import { useEffect, useRef, useState } from 'react';
 import type { CategoriaDto, CriarProdutoInput, ProdutoGestaoDto, SetorOperacional } from '@restaurante/contracts';
 const api = createApiClient(import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:3333/api');
-const vazio: CriarProdutoInput = { nome: '', descricao: '', preco: 0, categoria: '', setor: 'COZINHA', ativo: true, imagemPath: null };
+const vazio: CriarProdutoInput = { nome: '', descricao: '', preco: 0.01, categoria: '', setor: 'COZINHA', ativo: true, imagemPath: null };
 export function Produtos({ categorias }: { categorias: CategoriaDto[] }) {
   const [produtos, setProdutos] = useState<ProdutoGestaoDto[]>([]), [form, setForm] = useState(vazio);
   const [preco, setPreco] = useState(''), [loading, setLoading] = useState(true), [busy, setBusy] = useState(false), [message, setMessage] = useState('');
@@ -48,7 +48,7 @@ export function Produtos({ categorias }: { categorias: CategoriaDto[] }) {
     <form ref={editor} className="category-panel product-preview" onSubmit={e => { e.preventDefault(); void salvar(); }}>
       <h3>{id === null ? 'Novo produto' : 'Editar produto'}</h3><fieldset disabled={busy}><div className="product-fields">
         <label>Nome<input required maxLength={120} value={form.nome} onChange={e => setForm({ ...form, nome: e.target.value })} /></label>
-        <label>Preço (R$)<input required type="number" min="0" max="99999999.99" step="0.01" value={preco} onChange={e => setPreco(e.target.value)} /></label>
+        <label>Preço (R$)<input required type="number" min="0.01" max="99999999.99" step="0.01" value={preco} onChange={e => setPreco(e.target.value)} /></label>
         <label className="product-description">Descrição<textarea maxLength={500} rows={3} value={form.descricao ?? ''} onChange={e => setForm({ ...form, descricao: e.target.value })} /></label>
         <label>Categoria<select required value={form.categoria} onChange={e => setForm({ ...form, categoria: e.target.value })}><option value="">Selecione uma categoria</option>{categorias.map(c => <option key={c.idCategoria} value={c.idCategoria}>{c.nome}{c.ativo ? '' : ' (inativa)'}</option>)}</select></label>
         <label>Setor responsável<select value={form.setor} onChange={e => setForm({ ...form, setor: e.target.value as SetorOperacional })}><option value="COZINHA">Cozinha</option><option value="BAR">Bar</option></select></label>

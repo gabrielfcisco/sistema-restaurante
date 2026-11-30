@@ -2,7 +2,7 @@
 
 Leia AGENTS e README da raiz, `docs/sprint-05.md`, `docs/figma-sprint-05.md`, arquitetura, banco, contratos e instruções dos módulos afetados. Este perfil não exige delegação ou agentes paralelos.
 
-Escopo: US-27/28/29/30, 48 pontos. A preparação é documental; não confundir propostas com endpoints implementados. Perguntar ao responsável quando houver dúvida de negócio.
+Escopo: US-27/28/29/30, 48 pontos. Implementação concluída em 30/11/2026; contratos finais e limitações estão em `docs/sprint-05.md` e `docs/contratos-api.md`. Perguntar ao responsável quando houver dúvida de negócio.
 
 - Reaproveitar edição/listagem de produtos nas US-27/29; exigir preço maior que zero na implementação sem impedir valores zero legítimos em outros conceitos monetários.
 - US-28 e US-30 pertencem à Administração existente, sem login na rede interna. Não criar aplicativo, backend ou banco separado.

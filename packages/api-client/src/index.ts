@@ -2,7 +2,7 @@
 import type { HealthResponse, ClienteDto, CriarClienteInput, MesaDto, AbrirAtendimentoInput, AtendimentoDto, SessaoMesaDto, AtendimentoMesaDto, MesaDetalheDto, LiberarMesaDto, ItemFilaDto, SetorOperacional, AlterarStatusItemInput, StatusItemDto, CriarPedidoInput, PedidoConfirmadoDto, ProdutoResumoDto, CategoriaCardapio, PedidosComandaEventoDto, ChamadaDto, ExtratoComandaDto } from '@restaurante/contracts';
 import type { CategoriaDto, AlterarCategoriaInput, MesaGarcomDto, ComandaGarcomDto } from '@restaurante/contracts';
 import type { AvisosContasDto, ContaResumoDto, ContaCaixaDto, CobrancaDto, CriarProdutoInput, ProdutoGestaoDto, FechamentoDto, FormaPagamento, PagamentoDto, PrecontaDto, TaxaInput } from '@restaurante/contracts';
-import type { PagamentoResumoDto, PagamentoDetalheDto } from '@restaurante/contracts';
+import type { PagamentoResumoDto, PagamentoDetalheDto, ComandasAbertasDto, RelatorioProdutosDto } from '@restaurante/contracts';
 export { acompanharContas } from './contas';
 export interface ApiRequest { path: string; method: string; body?: unknown; sessionToken?: string; idempotencyKey?: string }
 export interface ApiResult { status: number; data?: unknown }
@@ -53,6 +53,14 @@ export function createApiClient(baseUrl: string, transport?: ApiTransport) {
     pagamentos: (antes?: number) => request<PagamentoResumoDto[]>('/caixa/pagamentos' + (antes ? '?antes=' + antes : '')),
     pagamento: (id: number) => request<PagamentoDetalheDto>('/caixa/pagamentos/' + id),
     produtosGestao: () => request<ProdutoGestaoDto[]>('/administracao/produtos'),
+    comandasAbertas: () => request<ComandasAbertasDto>('/administracao/comandas'),
+    categoriasRelatorio: () => request<CategoriaDto[]>('/administracao/relatorios/categorias'),
+    relatorioProdutos: (inicio: string, fim: string, categoria?: string, setor?: SetorOperacional) => {
+      const query = new URLSearchParams({ inicio, fim });
+      if (categoria) query.set('categoria', categoria);
+      if (setor) query.set('setor', setor);
+      return request<RelatorioProdutosDto>('/administracao/relatorios/produtos?' + query.toString());
+    },
     criarProduto: (input: CriarProdutoInput) => request<ProdutoGestaoDto>('/administracao/produtos', 'POST', input),
     alterarSetor: (id: number, setor: SetorOperacional) => request<ProdutoGestaoDto>('/administracao/produtos/' + id + '/setor', 'PATCH', { setor }),
     fechamento: (id: number, token: string) => request<FechamentoDto>('/atendimentos/' + id + '/fechamento', 'GET', undefined, token),

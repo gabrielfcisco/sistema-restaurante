@@ -293,6 +293,9 @@ export class PrismaSprintService implements SprintService {
               idProduto: item.idProduto,
               nomeProduto: mapaProdutos.get(item.idProduto)!.nome,
               precoUnitario: mapaProdutos.get(item.idProduto)!.preco,
+              categoriaHistorica: mapaProdutos.get(item.idProduto)!.categoria,
+              nomeCategoriaHistorica: mapaProdutos.get(item.idProduto)!.grupo.nome,
+              setorHistorico: mapaProdutos.get(item.idProduto)!.setor,
               quantidade: item.quantidade,
               observacao: item.observacao,
               status: 'RECEBIDO'

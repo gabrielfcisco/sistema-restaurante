@@ -3,6 +3,10 @@ export type FormaPagamento = 'DINHEIRO' | 'PIX' | 'DEBITO' | 'CREDITO';
 export const FORMAS_PAGAMENTO: Record<FormaPagamento, string> = { DINHEIRO: 'Dinheiro', PIX: 'Pix', DEBITO: 'Débito', CREDITO: 'Crédito' };
 export interface CriarProdutoInput { nome: string; descricao: string | null; preco: number; categoria: string; setor: SetorOperacional; ativo: boolean; imagemPath?: string | null }
 export interface ProdutoGestaoDto extends CriarProdutoInput { idProduto: number; nomeCategoria: string; categoriaAtiva: boolean }
+export interface ComandaAbertaDto { idComanda: number; numeroMesa: number; dataAbertura: string; status: StatusComanda; totalParcial: number }
+export interface ComandasAbertasDto { comandas: ComandaAbertaDto[]; totalComandas: number; mesasOcupadas: number; totalParcial: number }
+export interface DesempenhoProdutoDto { idProduto: number; nomeProduto: string; categoria: string | null; nomeCategoria: string | null; setor: SetorOperacional | null; quantidadeVendida: number; totalConsumo: number }
+export interface RelatorioProdutosDto { inicio: string; fim: string; totalQuantidade: number; totalConsumo: number; produtos: DesempenhoProdutoDto[] }
 export interface FechamentoDto { idComanda: number; status: StatusComanda; formaPagamento: FormaPagamento | null; solicitadoEm: string | null }
 export interface TaxaInput { nome: string; tipo: 'PERCENTUAL' | 'FIXA'; valor: number }
 export interface ContaResumoDto { idComanda: number; numeroMesa: number; nomeCliente: string; formaPagamento: FormaPagamento | null; solicitadoEm: string | null }

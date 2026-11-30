@@ -1,8 +1,8 @@
 # Desenvolvimento — Sistema Restaurante (Grupo 9)
 
-## Sprint atual — preparação da Sprint 5
+## Sprint 5 — implementada em 30/11/2026
 
-US-27/28/29/30 (48 pontos), autorizadas para preparação em 28/11/2026. Leia `docs/sprint-05.md`, `docs/figma-sprint-05.md` e `.agents/agents/api-sprint5.md`. Reutilizar produtos existentes; US-28/30 ficam na Administração. As restrições históricas abaixo sobre preparação dessas histórias são substituídas por este escopo; isso não autoriza implementação funcional nesta entrega.
+US-27/28/29/30 (48 pontos) foram implementadas por solicitação explícita em 30/11/2026, além da preparação autorizada em 28/11. Leia `docs/sprint-05.md`, `docs/figma-sprint-05.md` e `.agents/agents/api-sprint5.md` para critérios, contratos e verificações. Reutilizar produtos existentes; US-28/30 ficam na Administração. A migration `20261130000000_sprint5_historico_produtos` é incremental e não foi aplicada a banco algum.
 
 Decisões confirmadas para implementação futura: preço de produto maior que zero; relatório somente de comandas pagas por data do pagamento; categoria e setor preservados nos novos itens; legado sem esses campos mostra “Histórico não registrado”, sem backfill pelo cadastro atual. Perguntar ao responsável sobre dúvidas de negócio. Documentos de sprints anteriores permanecem referência do que já está implementado.
 

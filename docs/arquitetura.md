@@ -1,8 +1,8 @@
 # Arquitetura
 
-## Preparação da Sprint 5
+## Sprint 5 — implementada
 
-US-27/28/29/30 reutilizam Administração e API comum. Produtos já possui edição; novas consultas previstas são comandas abertas e desempenho por produto. Critérios e decisões em [sprint-05.md](sprint-05.md). Não criar workspaces ou serviços independentes. O relatório futuro usa pagamentos e snapshots históricos de itens; a preparação não muda persistência ou endpoints.
+US-27/28/29/30 reutilizam Administração e API comum. Produtos mantém uma gestão compartilhada; as consultas de comandas abertas e desempenho ficam na API comum. O relatório usa pagamentos e snapshots históricos de itens. A migration incremental `20261130000000_sprint5_historico_produtos` não é aplicada automaticamente. Critérios e contratos em [sprint-05.md](sprint-05.md) e [contratos-api.md](contratos-api.md).
 
 Integração da Sprint 3: garçom recebe retirada e chamados pela mesma conexão SSE, mesa usa eventos autenticados por comanda e consulta extrato, administração gerencia categorias persistidas. Cozinha/bar e garçom reutilizam o serviço transacional de status.
 

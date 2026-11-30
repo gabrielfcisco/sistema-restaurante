@@ -1,6 +1,6 @@
 # Sprint 5 — preparação das US-27 a US-30
 
-Preparação em 28/11/2026. Escopo solicitado: as quatro histórias restantes, **48 pontos**. Branch `sprint-05`, já existente localmente e no remoto, na base `9380a2e` da `main` com a Sprint 4 integrada. Esta entrega documenta critérios, decisões e trabalho restante; não implementa novas funcionalidades, endpoints ou migrations. Não marcar histórias como concluídas somente pela existência de código semelhante.
+Preparação autorizada em 28/11/2026. Escopo solicitado: as quatro histórias restantes, **48 pontos**. Em 30/11/2026, o responsável pediu explicitamente a implementação funcional das quatro histórias, avançando além da etapa de preparação. O estado entregue está registrado ao final deste documento; não aplicar a migration em banco operacional ou desconhecido.
 
 ## Fonte e critérios
 
@@ -121,3 +121,12 @@ US-27/29 compartilham trabalho e não justificam duplicar serviços. US-28 pode 
 Ver [figma-sprint-05.md](figma-sprint-05.md). A preparação não ativa telas com dados fictícios. Reutilizar Administração e as telas reais de Produtos; não recriar o aplicativo. Gráficos adicionais, exportação de relatórios, estoque, lucro, estorno e autenticação individual não constam destes cartões.
 
 Instruções de continuidade: `.agents/agents/api-sprint5.md` e AGENTS dos módulos. Novas dúvidas de negócio devem ser levadas ao responsável; propostas técnicas não autorizam inventar critérios de aceite.
+
+## Entrega funcional — 30/11/2026
+
+- **US-27/29:** formulário e persistência existentes de Produtos foram mantidos; a API agora rejeita preço zero/negativo e a tela informa o mínimo de R$ 0,01. A confirmação de pedido já revalida disponibilidade no servidor, inclusive quando o item ficou indisponível com o carrinho aberto.
+- **US-28:** Administração habilita Comandas, com consulta agregada pela API, total parcial dos itens confirmados por snapshots de preço, mesas distintas e atualização/reconciliação a cada cinco segundos. A tela mostra carregamento, vazio e falha de API.
+- **US-30:** Administração habilita Relatórios. A API considera somente comandas pagas e filtra pela data do pagamento, em dias de `America/Sao_Paulo`; agrega unidades e consumo pelos preços históricos, sem taxas. Filtros usam classificação histórica e os registros antigos sem classificação aparecem como “Histórico não registrado”.
+- **Persistência:** migration incremental `20261130000000_sprint5_historico_produtos` acrescenta snapshots anuláveis de chave/nome de categoria e setor em `ItemPedido`; novos itens os recebem na transação de confirmação. A migration não faz backfill e não foi aplicada a nenhum banco.
+- **Rotas:** `GET /administracao/comandas`; `GET /administracao/relatorios/produtos?inicio=YYYY-MM-DD&fim=YYYY-MM-DD&categoria=...&setor=...`.
+- **Verificação:** não executada. A instalação disponível é Node 20.17, abaixo do requisito do projeto (22.12+), e as dependências do monorepo não estão instaladas. `npm run db:generate`, `npm run check` e testes MySQL continuam pendentes.

@@ -16,7 +16,7 @@ import { PrismaCaixaService } from '../apps/api/src/modules/caixa/service';
 import { createApp } from '../apps/api/src/app';
 import { mysqlTestConfig } from './helpers/mysql';
 
-test('MySQL Sprint 4: produtos, fechamento, pré-contas, pagamento atômico e múltiplas comandas', { skip: process.env.RUN_MYSQL_TESTS !== '1' }, async t => {
+test('MySQL Sprint 4/5: produtos, comandas abertas, relatório, fechamento e pagamentos', { skip: process.env.RUN_MYSQL_TESTS !== '1' }, async t => {
   assert.ok(process.env.TEST_DATABASE_URL);
   const url = new URL(process.env.TEST_DATABASE_URL), database = 'sprint04_test_' + randomBytes(8).toString('hex');
   const connection = await mariadb.createConnection({ ...mysqlTestConfig(url), multipleStatements: true });
@@ -35,11 +35,16 @@ test('MySQL Sprint 4: produtos, fechamento, pré-contas, pagamento atômico e m�
     const bebida = await produtos.criar({ nome: 'Bebida', descricao: null, preco: 12.35, categoria: 'BEBIDA', setor: 'BAR', ativo: true });
     const novoPedido = (id: number, token: string, idProduto = produto.idProduto) => sprint.confirmarPedido(id, { itens: [{ idProduto, quantidade: 1 }] }, token, 'pedido-sprint04-' + randomBytes(8).toString('hex'));
     await t.test('cadastro valida campos, categorias e disponibilidade; pedido misto segue o setor real', async () => {
+      await assert.rejects(produtos.criar({ nome: 'Preço zero', descricao: null, preco: 0, categoria: 'PRATO', setor: 'COZINHA', ativo: true }), { code: 'PRECO_INVALIDO' });
       for (const patch of [{ preco: -1 }, { preco: 0.001 }, { categoria: 'inexistente' }, { setor: 'CAIXA' }, { ativo: 'sim' }, { nome: '' }]) await assert.rejects(produtos.criar({ nome: 'Inválido', preco: 1, categoria: 'PRATO', setor: 'BAR', ativo: true, ...patch }));
       const oculto = await produtos.criar({ nome: 'Inativo', preco: 1, categoria: 'PRATO', setor: 'BAR', ativo: false });
       assert.ok(!(await sprint.produtosCardapio(a.s.token)).some(p => p.idProduto === oculto.idProduto));
       const misto = await sprint.confirmarPedido(a.id, { itens: [{ idProduto: produto.idProduto, quantidade: 1 }, { idProduto: bebida.idProduto, quantidade: 1 }] }, a.s.token, 'sprint04-pedido-misto');
       assert.deepEqual(misto.dto.itens.map(i => i.setor), ['COZINHA', 'BAR']);
+      const historicos = await db!.itemPedido.findMany({ where: { idPedido: misto.dto.idPedido } });
+      assert.deepEqual(historicos.map(i => [i.categoriaHistorica, i.nomeCategoriaHistorica, i.setorHistorico]), [['PRATO', 'Prato', 'COZINHA'], ['BEBIDA', 'Bebida', 'BAR']]);
+      const abertas = await produtos.comandasAbertas(); assert.equal(abertas.totalComandas, 2); assert.equal(abertas.mesasOcupadas, 1); assert.equal(abertas.totalParcial, 12.4);
+      assert.equal(abertas.comandas.find(c => c.idComanda === b.id)?.totalParcial, 0);
       await assert.rejects(produtos.setor(produto.idProduto, 'BAR'), { code: 'SETOR_EM_USO' });
       assert.equal((await operacao.listar('BAR'))[0].idItem, misto.dto.itens[1].idItem);
     });
@@ -47,6 +52,7 @@ test('MySQL Sprint 4: produtos, fechamento, pré-contas, pagamento atômico e m�
       await assert.rejects(caixa.solicitar(a.id, b.s.token, 'PIX'), { code: 'COMANDA_INCORRETA' });
       await assert.rejects(caixa.solicitar(a.id, 'ausente', 'PIX'), { code: 'SESSAO_INVALIDA' });
       const r = await caixa.solicitar(a.id, a.s.token, 'PIX'); assert.equal(r.status, 'CONTA_SOLICITADA');
+      assert.equal((await produtos.comandasAbertas()).comandas.find(c => c.idComanda === a.id)?.status, 'CONTA_SOLICITADA');
       assert.deepEqual(await caixa.solicitar(a.id, a.s.token, 'PIX'), r);
       await assert.rejects(caixa.solicitar(a.id, a.s.token, 'CREDITO'), { code: 'FECHAMENTO_JA_SOLICITADO' });
       await assert.rejects(novoPedido(a.id, a.s.token), { code: 'PEDIDOS_BLOQUEADOS' });
@@ -85,6 +91,16 @@ test('MySQL Sprint 4: produtos, fechamento, pré-contas, pagamento atômico e m�
       await assert.rejects(sprint.sessao(a.s.token), { code: 'SESSAO_INVALIDA' }); assert.equal((await sprint.sessao(b.s.token)).idComanda, b.id);
       assert.equal(await db!.vinculoCartao.count({ where: { idComanda: b.id } }), 1); assert.equal(await db!.vinculoCartao.count({ where: { idComanda: a.id } }), 0);
       assert.equal(await db!.chamada.count({ where: { status: 'PENDENTE' } }), 1);
+      const partesDia = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(p => [p.type, p.value]));
+      const hoje = `${partesDia.year}-${partesDia.month}-${partesDia.day}`;
+      const relatorio = await produtos.desempenho(hoje, hoje);
+      assert.equal(relatorio.totalQuantidade, 2); assert.equal(relatorio.totalConsumo, 12.4);
+      assert.deepEqual(new Set(relatorio.produtos.map(p => p.nomeCategoria)), new Set(['Prato', 'Bebida']));
+      const filtroPrato = await produtos.desempenho(hoje, hoje, 'PRATO');
+      assert.equal(filtroPrato.totalQuantidade, 1); assert.equal(filtroPrato.totalConsumo, 0.05);
+      const filtroBar = await produtos.desempenho(hoje, hoje, undefined, 'BAR');
+      assert.equal(filtroBar.totalQuantidade, 1); assert.equal(filtroBar.totalConsumo, 12.35);
+      assert.equal((await produtos.comandasAbertas()).comandas.some(c => c.idComanda === a.id), false);
       await novoPedido(b.id, b.s.token);
       await db!.itemPedido.updateMany({ where: { pedido: { idComanda: b.id } }, data: { status: 'ENTREGUE' } });
       await caixa.solicitar(b.id, b.s.token, 'DINHEIRO'); const pb = await caixa.emitir(b.id, []);
@@ -150,7 +166,10 @@ test('MySQL Sprint 4: produtos, fechamento, pré-contas, pagamento atômico e m�
       const c = await abrir();
       await assert.rejects(caixa.solicitar(c.id, c.s.token, 'PIX'), { code: 'CONTA_ZERADA' });
       assert.equal((await caixa.fechamento(c.id, c.s.token)).status, 'ABERTA');
-      const gratis = await produtos.criar({ nome: 'Cortesia', descricao: null, preco: 0, categoria: 'PRATO', setor: 'COZINHA', ativo: true });
+      await assert.rejects(produtos.criar({ nome: 'Cortesia', descricao: null, preco: 0, categoria: 'PRATO', setor: 'COZINHA', ativo: true }), { code: 'PRECO_INVALIDO' });
+      // Registro legado inserido diretamente para preservar a cobertura da conta zerada.
+      const gratisDb = await db!.produto.create({ data: { nome: 'Cortesia legada', preco: 0, categoria: 'PRATO', setor: 'COZINHA' } });
+      const gratis = { idProduto: gratisDb.idProduto };
       await novoPedido(c.id, c.s.token, gratis.idProduto);
       await assert.rejects(caixa.solicitar(c.id, c.s.token, 'PIX'), { code: 'CONTA_ZERADA' });
       const cat = await categorias.criar('Categoria temporária'); await categorias.excluir(cat.idCategoria);
