@@ -408,7 +408,7 @@ export function TableAccess() {
             <div>
               <p className="eyebrow">Atendimento identificado</p>
               <h1>Olá, {session.nomeCliente}.</h1>
-              <p className="session-number">Mesa {String(session.numeroMesa).padStart(2, '0')} · Comanda #{session.idComanda} · Cartão {session.codigoCartao}</p>
+              <p className="session-number">Mesa {String(session.numeroMesa).padStart(2, '0')} · Comanda {session.idComanda} · Cartão {session.codigoCartao}</p>
             </div>
             <div className="mesa-topbar-actions">
               <Button type="button" className="secondary" onClick={() => void abrirExtrato()} disabled={busy || offline}>Ver extrato</Button>
@@ -422,7 +422,7 @@ export function TableAccess() {
             </div>
           </div>
 
-          <p role="status">{offline ? 'Aguardando conexão com o servidor.' : 'Seu cartão foi validado para esta mesa.'}</p>
+          <p role="status">{offline ? 'Aguardando conexão com o servidor.' : ''}</p>
           {error && <p role="alert" className="notice error">{error}</p>}
 
           {/* Toast de feedback de adição ao carrinho (US-09, Tela 8) */}
@@ -447,7 +447,7 @@ export function TableAccess() {
                 </div>
                 { (historicoPedidos.length > 0 || ultimoPedido) && (
                   <Button type="button" className="secondary" onClick={() => setTelaMesa('enviado')}>
-                    Acompanhar pedido (#{(ultimoPedido ?? historicoPedidos[historicoPedidos.length - 1])!.idPedido})
+                    Acompanhar pedido ({(ultimoPedido ?? historicoPedidos[historicoPedidos.length - 1])!.idPedido})
                   </Button>
                 )}
               </div>
@@ -664,7 +664,7 @@ export function TableAccess() {
                         <h3>{item.quantidade}× {item.nomeProduto}</h3>
                         <p className="cart-item-meta">
                           {rotuloSetor(item.setor)} · {formatarMoeda(item.subtotal)}
-                          {pedidosExibidos.length > 1 ? ` · Pedido #${item.idPedido}` : ''}
+                          {pedidosExibidos.length > 1 ? ` · Pedido ${item.idPedido}` : ''}
                         </p>
                         <span className={'order-item-badge ' + item.status.toLowerCase()} data-testid={'status-item-' + item.idItem}>{rotuloStatus(item.status)}</span>
                       </article>
@@ -675,7 +675,7 @@ export function TableAccess() {
                     {pedidosExibidos.map(p => (
                       <div key={p.idPedido} style={{ marginBottom: 8 }}>
                         <p className="muted" style={{ margin: '2px 0' }}>
-                          {new Date(p.dataHora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · Pedido #{p.idPedido} ({rotuloStatus(p.status).toLowerCase()})
+                          {new Date(p.dataHora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · Pedido {p.idPedido} ({rotuloStatus(p.status).toLowerCase()})
                         </p>
                         {p.itens.map(item => (
                           <p key={item.idItem} className="muted" style={{ margin: '2px 0', fontSize: '0.8rem' }}>
@@ -710,11 +710,11 @@ export function TableAccess() {
           {!offline && telaMesa === 'extrato' && extrato && (
             <div className="menu-gateway" data-testid="extrato-comanda">
               <span className="confirm-badge">Extrato da comanda</span>
-              <h2>Comanda #{extrato.idComanda}</h2>
+              <h2>Comanda {extrato.idComanda}</h2>
               {extrato.itens.length === 0 ? <p className="muted">Ainda não há pedidos confirmados nesta comanda.</p> :
                 <div className="cart-list">{extrato.itens.map(item => <article className="cart-item-card" key={item.idItem}>
                   <h3>{item.quantidade}× {item.nomeProduto}</h3>
-                  <p className="cart-item-meta">{formatarMoeda(item.precoUnitario)} cada · {rotuloStatus(item.status)} · Pedido #{item.idPedido}</p>
+                  <p className="cart-item-meta">{formatarMoeda(item.precoUnitario)} cada · {rotuloStatus(item.status)} · Pedido {item.idPedido}</p>
                   <p className="cart-item-subtotal">{formatarMoeda(item.subtotal)}</p>
                 </article>)}</div>}
               <aside className="cart-summary-card"><h3>Total</h3><p className="cart-total-value" data-testid="extrato-total">{formatarMoeda(extrato.total)}</p></aside>
@@ -729,7 +729,7 @@ export function TableAccess() {
                 <>
                   <span className="confirm-badge" style={{ background: '#fef3c7', color: '#92400e' }}>Atenção</span>
                   <h2>Itens no carrinho não entram na conta</h2>
-                  <p>Remova ou envie os itens pendentes antes de solicitar a conta. O consumo confirmado da comanda #{session.idComanda} será encerrado.</p>
+                  <p>Remova ou envie os itens pendentes antes de solicitar a conta. O consumo confirmado da comanda {session.idComanda} será encerrado.</p>
                   <div className="table-actions">
                     <Button type="button" className="secondary" onClick={abrirRevisaoPedido}>Ver carrinho</Button>
                     <Button type="button" onClick={() => setIgnorarCarrinho(true)}>Continuar mesmo assim</Button>

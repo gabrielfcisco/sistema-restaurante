@@ -1,0 +1,22 @@
+.mapa-mesas .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; margin-bottom: 24px; }
+.mapa-mesas .legend span { display: flex; align-items: center; gap: 6px; }
+.mapa-mesas .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.mapa-mesas .dot.livre { background: #24805a; }.mapa-mesas .dot.ocupada { background: #c64436; }.mapa-mesas .dot.reservada { background: #d5a42a; }.mapa-mesas .dot.manutencao { background: #79828b; }
+.mapa-mesas .table-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; padding: 4px; }
+.mapa-mesas .table-card { display: flex; flex-direction: column; align-items: center; min-height: 126px; padding: 10px 6px; gap: 6px; text-align: center; border: 1px solid #e8e0d6; border-radius: 12px; color: #28241e; background: white; box-shadow: 0 3px 8px #28241e08; }
+.mapa-mesas .livre { --table-color: #2d925f; --table-fill: #e8f5ed; }
+.mapa-mesas .ocupada { --table-color: #cf4137; --table-fill: #faeae8; }
+.mapa-mesas .reservada { --table-color: #cf8213; --table-fill: #fff4dc; }
+.mapa-mesas .manutencao { --table-color: #687580; --table-fill: #eef0f2; }
+.mapa-mesas .table-card.selected { box-shadow: 0 0 0 3px var(--table-color); }
+.mapa-mesas .table-card:disabled { opacity: .75; }
+.mapa-mesas .table-card:focus-visible { outline: 3px solid #367dbc; outline-offset: 3px; }
+.mapa-mesas .table-drawing { position: relative; width: 110px; height: 82px; display: grid; place-items: center; }
+.mapa-mesas .table-top { min-width: 64px; max-width: 82px; height: 49px; padding: 0 3px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--table-color); border-radius: 13px; background: var(--table-fill); }
+.mapa-mesas .table-number { font-size: 1rem; line-height: 1.2; font-weight: 750; overflow-wrap: anywhere; }
+.mapa-mesas .table-status { color: var(--table-color); font-size: .6rem; font-weight: 700; }
+.mapa-mesas .chair { position: absolute; border-radius: 50%; background: var(--table-color); width: 23px; height: 12px; }
+.mapa-mesas .chair.top { top: 1px; left: 44px; }.mapa-mesas .chair.bottom { bottom: 1px; left: 44px; }
+.mapa-mesas .chair.left,.mapa-mesas .chair.right { top: 30px; width: 12px; height: 23px; }
+.mapa-mesas .chair.left { left: 1px; }.mapa-mesas .chair.right { right: 1px; }
+.mapa-mesas .table-card small { font-size: .7rem; color: #756e64; }

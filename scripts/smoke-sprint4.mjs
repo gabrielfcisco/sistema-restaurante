@@ -41,6 +41,7 @@ app.whenReady().then(async()=>{
     await label(admin,'Nome','Produto para excluir'); await label(admin,'Preço (R$)','1'); await label(admin,'Categoria','PRATO',true); await click(admin,'Salvar produto'); await waitFor(admin,"document.querySelector('tbody').innerText.includes('Produto para excluir')");
     await evaluate(admin,"[...document.querySelectorAll('tbody tr')].find(r=>r.innerText.includes('Produto para excluir')).querySelector('button').click()"); await click(admin,'Excluir produto'); await click(admin,'Confirmar exclusão'); await waitFor(admin,"!document.querySelector('tbody').innerText.includes('Produto para excluir')");
     const produtos=await(await fetch(base+'/administracao/produtos')).json(); assert.equal(produtos.find(p=>p.nome==='Bebida cadastrada no teste').setor,'BAR');
+    await click(admin,'Comandas'); await waitFor(admin,"document.querySelector('tbody')?.innerText.includes('99,80')"); await snapshot(admin,'sprint5-comandas');
     const mesa=await open('mesa',1194); await input(mesa,'#codigo','12345'); await click(mesa,'Acessar atendimento'); await waitFor(mesa,"document.body.innerText.includes('Olá, Cliente fictício') && document.querySelectorAll('.product-card').length===2");
     await waitFor(mesa,"[...document.querySelectorAll('.product-card img')].some(i=>i.src.includes('/assets/cardapio/uploads/') && i.naturalWidth>0)");
     await waitFor(mesa,"![...document.querySelectorAll('button')].find(b=>b.textContent==='Pedir conta').disabled");
@@ -58,6 +59,11 @@ app.whenReady().then(async()=>{
     await evaluate(caixa,"document.querySelector('.historico-resumo').click()"); await waitFor(caixa,"document.querySelector('.historico-detalhe')?.innerText.includes('Prato teste')");
     await evaluate(caixa,"document.querySelector('.historico').scrollIntoView()"); await snapshot(caixa,'sprint4-historico'); await click(caixa,'Ocultar histórico');
     await waitFor(mesa,"document.body.innerText.includes('Identificar comanda')"); await waitFor(garcom,"document.body.innerText.includes('Nenhuma conta solicitada')");
+    await waitFor(admin,"document.body.innerText.includes('Nenhuma comanda aberta')");
+    await click(admin,'Relatórios'); await waitFor(admin,"document.querySelector('tbody')?.innerText.includes('99,80')");
+    assert.ok(await evaluate(admin,"document.querySelector('tbody').innerText.includes('Histórico não registrado')"));
+    await snapshot(admin,'sprint5-relatorios'); admin.setContentSize(760,1000); await snapshot(admin,'sprint5-relatorios-760');
+    await label(admin,'Setor','BAR',true); await click(admin,'Consultar'); await waitFor(admin,"document.body.innerText.includes('Nenhuma venda encontrada')");
     caixa.setContentSize(760,1000); await snapshot(caixa,'sprint4-caixa-760');
     console.log('Electron: cadastro, foto, edição, exclusão, histórico recolhido, carrinho descartado, fechamento, taxas, PDF, aviso, entrega, recebimento e revogação confirmados.');
   }catch(e){console.error(e);for(const w of windows){console.error(w.webContents.getURL(),await evaluate(w,'document.body.innerText'));}code=1;}finally{for(const w of windows)w.destroy();app.exit(code);}

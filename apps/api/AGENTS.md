@@ -1,5 +1,9 @@
 # API comum — Grupo 9
 
+## Sprint 5 — implementada em 30/11/2026
+
+Leia `docs/sprint-05.md` e `.agents/agents/api-sprint5.md` na raiz. US-27/28/29/30 foram implementadas na API comum. Consultas de comandas abertas e desempenho pertencem à administração. Relatório usa comandas pagas/data do pagamento e classificação histórica dos novos itens. Legado sem categoria/setor permanece desconhecido. Produto exige preço positivo sem mudar o validador monetário usado por taxas. Migration incremental aguarda banco de desenvolvimento conhecido.
+
 **Estado em 25/11/2026:** US-20/22/23/24/25/26 implementadas. O estado e contratos finais ao fim de `docs/sprint-04.md` (na raiz) prevalecem sobre as notas históricas de preparação abaixo. Preservar as regras e restrições de escopo.
 
 Leia `AGENTS.md` da raiz, `docs/arquitetura.md`, `docs/banco.md`, `docs/contratos-api.md` e `docs/sprint-04.md`. Sprint 3 está integrada; suas propostas históricas não indicam funcionalidades pendentes. Rotas ficam nos módulos e são montadas por `sprint-routes.ts` e `app.ts`. Preservar `Cache-Control: no-store`, validação, erros e contratos reais.

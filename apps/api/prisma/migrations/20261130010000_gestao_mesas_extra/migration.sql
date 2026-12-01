@@ -1,0 +1,1 @@
+ALTER TABLE mesa ADD COLUMN excluida_em DATETIME(3) NULL;

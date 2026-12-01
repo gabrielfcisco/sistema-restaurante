@@ -1,5 +1,11 @@
 # Banco — Sprint 01
 
+EXTRA-01: migration `20261130010000_gestao_mesas_extra` acrescenta `mesa.excluida_em` anulável, sem remover registros. Números continuam únicos, inclusive após exclusão. Aplicada ao banco local conhecido em 30/11/2026; não aplicada a banco compartilhado. Ver [gestão de mesas](historia-extra-mesas.md).
+
+## Sprint 5 — classificação histórica de produtos
+
+Conforme [sprint-05.md](sprint-05.md), a migration incremental `20261130000000_sprint5_historico_produtos` adiciona categoria histórica (chave/nome) e setor anuláveis em `ItemPedido`, além de índice em `Pagamento.pagoEm`. Novos itens recebem classificação na confirmação. Itens anteriores não têm backfill e aparecem como “Histórico não registrado”. A migration foi criada, mas não foi aplicada a nenhum banco. O relatório considera comandas pagas pela data do pagamento.
+
 ## Sprint 4 — persistência
 
 Migration incremental `20261125000000_fechamento_pagamento`: `Comanda.formaPagamento` e horário da solicitação, `PreConta` com documento JSON imutável por emissão, `Cobranca` única por pré-conta e `Pagamento` único por comanda/versão, com valor Decimal(14,2), forma e data. Sem backfill financeiro. `PAGA` indica quitação; `FECHADA` continua encerramento manual legado. Transação com lock de mesa registra pagamento, revoga apenas suas sessões, libera só seu cartão e, após a última comanda ativa, libera mesa/cancela chamados. Critérios e execução em [sprint-04.md](sprint-04.md). Não foi migrado o banco do grupo.

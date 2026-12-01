@@ -17,6 +17,7 @@ import { PrismaProdutosService, produtosRoutes } from './modules/administracao/p
 import { PrismaCaixaService } from './modules/caixa/service';
 import { caixaRoutes } from './modules/caixa/routes';
 import { diretorioImagens, imagensRoutes } from './imagens';
+import { PrismaMesasService, mesasGestaoRoutes } from './modules/administracao/mesas';
 
 export function createApp(checkDatabase: () => Promise<void>, options: { service?: SprintService; access?: AccessConfig; operacao?: OperacaoService; filaIntervalMs?: number; garcom?: GarcomService; categorias?: CategoriasService; caixa?: PrismaCaixaService; produtos?: PrismaProdutosService } = {}) {
   const app = express();
@@ -46,6 +47,7 @@ export function createApp(checkDatabase: () => Promise<void>, options: { service
   app.use('/api/garcom', garcomRoutes(options.garcom ?? new PrismaGarcomService(getPrisma), operacao, feed));
   app.use('/api/administracao', administracaoRoutes(options.categorias ?? new PrismaCategoriasService(getPrisma)));
   app.use('/api/administracao', produtosRoutes(options.produtos ?? new PrismaProdutosService(getPrisma)));
+  app.use('/api/administracao', mesasGestaoRoutes(new PrismaMesasService(getPrisma)));
   app.use('/api', caixaRoutes(options.caixa ?? new PrismaCaixaService(getPrisma)));
   app.use((_request, response) => {
     response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Rota não encontrada.' } });

@@ -1,5 +1,15 @@
 # Desenvolvimento — Sistema Restaurante (Grupo 9)
 
+## História extra — gestão de mesas
+
+EXTRA-01 autorizada em 30/11/2026. Leia `docs/historia-extra-mesas.md`. Administração cadastra, renumera, coloca/retira manutenção e exclui mesas logicamente. Bloquear mudanças com comandas ativas e preservar histórico. Números excluídos permanecem reservados; não inverter numeração. Mapa compartilhado em `packages/ui`. A migration incremental `20261130010000_gestao_mesas_extra` foi aplicada somente ao banco local conhecido.
+
+## Sprint 5 — implementada em 30/11/2026
+
+US-27/28/29/30 (48 pontos) foram implementadas por solicitação explícita em 30/11/2026, além da preparação autorizada em 28/11. Leia `docs/sprint-05.md`, `docs/figma-sprint-05.md` e `.agents/agents/api-sprint5.md` para critérios, contratos e verificações. Reutilizar produtos existentes; US-28/30 ficam na Administração. A migration `20261130000000_sprint5_historico_produtos` é incremental e não foi aplicada a banco algum.
+
+Decisões confirmadas para implementação futura: preço de produto maior que zero; relatório somente de comandas pagas por data do pagamento; categoria e setor preservados nos novos itens; legado sem esses campos mostra “Histórico não registrado”, sem backfill pelo cadastro atual. Perguntar ao responsável sobre dúvidas de negócio. Documentos de sprints anteriores permanecem referência do que já está implementado.
+
 Monorepo npm com Node/Express, TypeScript, React/Vite, Electron, MySQL/Prisma e pacotes compartilhados. Estas instruções são autocontidas para um clone. Leia `README.md`, `docs/arquitetura.md`, `docs/banco.md`, `docs/contratos-api.md`, `docs/sprint-01.md`, `docs/sprint-02.md` e a história pertinente antes de alterar código. Consulte `apps/<modulo>/screenshots/` e as referências Figma acessíveis antes de implementar interface. `legacy/nextjs` é histórico e não deve receber desenvolvimento.
 
 ## Convenções do repositório

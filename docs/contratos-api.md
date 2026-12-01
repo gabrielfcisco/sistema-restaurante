@@ -1,5 +1,13 @@
 # Contratos da API — Sprint 01
 
+## EXTRA-01 — gestão de mesas
+
+`GET/POST /administracao/mesas` e `PATCH/DELETE /administracao/mesas/:idMesa` implementados. Cadastro recebe `{numero}`, edição recebe `{numero}` ou `{manutencao:boolean}`. Exclusão lógica preserva histórico. Comandas ativas bloqueiam edição/exclusão; mesas excluídas não aparecem nas consultas operacionais. Contratos, erros e limites em [história extra](historia-extra-mesas.md).
+
+## Sprint 5 — contratos implementados
+
+Critérios e decisões estão em [sprint-05.md](sprint-05.md). US-27/29 reutilizam Produtos e validam preço maior que zero. US-28/30 acrescentam as consultas documentadas ao fim deste arquivo. A migration de classificação histórica ainda não foi aplicada a banco.
+
 ## Sprint 4 — contratos implementados
 
 US-20/22/23/24/25/26 estão implementadas. Contratos finais, códigos de conflito, versões da pré-conta, taxas, SSE, confirmação de recebimento e migration estão em [Sprint 4 — entrega funcional](sprint-04.md#entrega-funcional--25112026). A tabela de contratos finais desse documento é a referência destas rotas. Caixa/administração/garçom são exclusivos da rede interna; fechamento da mesa exige sua própria sessão. Pagamento finaliza somente uma comanda e libera mesa só após a última ativa. Nenhum valor/total enviado na chamada de pagamento é aceito.
@@ -135,3 +143,11 @@ As rotas das **US-14**, **US-16**, **US-18** e **US-21** estão implementadas. U
 - Solicitar fechamento, emitir pré-conta e pagar rejeitam consumo zero com 409 `CONTA_ZERADA`. Não há quitação fictícia nem inclusão de carrinho não confirmado.
 
 Nome e preço são gravados em ItemPedido ao confirmar. Extratos, filas e contas leem esses valores. A migração preenche o legado com os valores disponíveis antes da edição; não reconstrói preços históricos desconhecidos.
+# Sprint 5 — Administração
+
+- `GET /administracao/comandas` retorna `{ comandas, totalComandas, mesasOcupadas, totalParcial }`. Cada registro contém `idComanda`, `numeroMesa`, `dataAbertura`, `status` e `totalParcial`. São ativas `ABERTA`, `EM_CONSUMO` e `CONTA_SOLICITADA` sem fechamento.
+- `GET /administracao/relatorios/categorias` retorna categorias existentes e categorias presentes em snapshots históricos, para permitir filtrar vendas mesmo após inativação ou remoção do cadastro.
+- `GET /administracao/relatorios/produtos?inicio=YYYY-MM-DD&fim=YYYY-MM-DD&categoria=...&setor=...` retorna `{ inicio, fim, totalQuantidade, totalConsumo, produtos }`. A janela de dias considera `America/Sao_Paulo`, início inclusivo e dia seguinte ao fim exclusivo. Apenas comandas com status `PAGA` e pagamento persistido participam; a seleção do período usa `Pagamento.pagoEm`.
+- Cada produto do relatório traz `idProduto`, `nomeProduto`, `categoria`, `nomeCategoria`, `setor`, `quantidadeVendida` e `totalConsumo`. Filtros aplicam snapshots de classificação do item antes da agregação. Campos históricos nulos são exibidos como “Histórico não registrado”; não há backfill pelo cadastro atual.
+- `ItemPedido` recebe `categoriaHistorica`, `nomeCategoriaHistorica` e `setorHistorico` ao confirmar o pedido. Migration aditiva `20261130000000_sprint5_historico_produtos`, sem backfill.
+- Cadastro/edição de Produto exige preço maior que zero; validadores monetários de taxas mantêm a aceitação de zero.
