@@ -20,7 +20,7 @@ try {
   await connection.query('CREATE DATABASE ' + database); created = true; await connection.query('USE ' + database);
   for (const name of (await readdir('apps/api/prisma/migrations', { withFileTypes: true })).filter(d => d.isDirectory()).map(d => d.name).sort()) await connection.query(await readFile('apps/api/prisma/migrations/' + name + '/migration.sql', 'utf8'));
   await connection.query("INSERT INTO cliente(nome,cpf,telefone) VALUES ('Cliente fictício','12345678909','0000000000'); INSERT INTO mesa(numero,status) VALUES (8,'OCUPADA'); INSERT INTO cartao(codigo) VALUES ('12345'); INSERT INTO comanda(id_cliente,id_mesa,id_cartao) VALUES (1,1,1); INSERT INTO vinculo_cartao(id_cartao,id_comanda) VALUES (1,1)");
-  await connection.query("INSERT INTO produto(nome,preco,categoria,setor) VALUES ('Prato teste',49.90,'PRATO','COZINHA'); INSERT INTO pedido(id_comanda,status) VALUES (1,'PRONTO'); INSERT INTO item_pedido(id_pedido,id_produto,quantidade,status) VALUES (1,1,2,'PRONTO')");
+  await connection.query("INSERT INTO produto(nome,preco,categoria,setor) VALUES ('Prato teste',49.90,'PRATO','COZINHA'); INSERT INTO pedido(id_comanda,status) VALUES (1,'PRONTO'); INSERT INTO item_pedido(id_pedido,id_produto,quantidade,status,nome_produto,preco_unitario) VALUES (1,1,2,'PRONTO','Prato teste',49.90)");
   const probe = createServer().listen(0, '127.0.0.1'); await once(probe, 'listening'); const port = probe.address().port; await new Promise(resolve => probe.close(resolve));
   const base = 'http://127.0.0.1:' + port + '/api'; url.pathname = '/' + database;
   const token = 'dispositivo-sprint4-teste-0000000000000000';

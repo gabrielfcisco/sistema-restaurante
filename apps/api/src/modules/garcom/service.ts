@@ -11,9 +11,9 @@ export class PrismaGarcomService implements GarcomService {
   constructor(private db: () => PrismaClient) {}
   async mesa(value: number, porNumero = false): Promise<MesaGarcomDto> {
     const mesa = await this.db().mesa.findUnique({ where: porNumero ? { numero: value } : { idMesa: value },
-      select: { idMesa: true, numero: true, comandas: { where: { status: { in: [...ativos] }, dataFechamento: null },
+      select: { idMesa: true, numero: true, excluidaEm: true, comandas: { where: { status: { in: [...ativos] }, dataFechamento: null },
         select: { idComanda: true, status: true, dataAbertura: true }, orderBy: { idComanda: 'asc' } } } });
-    exigir(mesa, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
+    exigir(mesa && !mesa.excluidaEm, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
     return { idMesa: mesa.idMesa, numeroMesa: mesa.numero, comandas: mesa.comandas.map(c => ({ ...c, dataAbertura: c.dataAbertura.toISOString() })) };
   }
   async comanda(idComanda: number): Promise<ComandaGarcomDto> {

@@ -1,4 +1,9 @@
 @import '@restaurante/ui/botoes.css';
+.mesas-panel { padding: 22px; }
+.mesas-panel .panel-heading { padding: 0 0 20px; }
+.mesa-edicao { margin-top: 18px; padding: 22px; }
+.mesa-edicao h3 { margin-top: 0; }
+.mesa-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
 :root { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #26221f; background: #f5f0e6; font-synthesis: none; text-rendering: optimizeLegibility; }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
@@ -32,7 +37,7 @@ button { cursor: pointer; }
 .prototype-dot { width: 9px; height: 9px; border-radius: 50%; background: #e6a03c; }
 .admin-message { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; color: #705330; background: #fff1d6; font-size: 13px; }
 .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-.summary-card,.category-panel,.category-guidance { border-radius: 17px; background: #fff; box-shadow: 0 8px 24px #3d30200d; }
+.summary-card,.category-panel,.category-guidance { padding: 18px;border-radius: 17px; background: #fff; box-shadow: 0 8px 24px #3d30200d; }
 .summary-card { display: flex; min-height: 120px; flex-direction: column; padding: 17px 19px; }
 .summary-card span { color: #514b45; font-size: 14px; font-weight: 700; }
 .summary-card strong { margin-top: 4px; font-size: 27px; line-height: 1.1; font-weight: 900; }
@@ -70,7 +75,7 @@ button { cursor: pointer; }
 .category-form h3, .category-form p { flex-basis: 100%; }
 .category-form input:not([type=checkbox]) { min-height: 44px; padding: 10px; border: 1px solid #ded8ce; border-radius: 8px; font: inherit; }
 .category-name strong { overflow-wrap: anywhere; }
-.product-preview { padding: 24px; margin-top: 18px; }
+.product-preview { padding: 24px; margin-top: 18px;margin-bottom: 18px; }
 .product-preview h3 { margin-top: 0; }
 .product-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .product-fields label { display: grid; gap: 8px; }

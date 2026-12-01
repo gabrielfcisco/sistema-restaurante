@@ -20,6 +20,8 @@ export interface PagamentoResumoDto extends Omit<PagamentoDto, 'mesaLiberada'> {
 export interface PagamentoDetalheDto extends PagamentoResumoDto { preconta: PrecontaDto }
 export interface ApiErrorResponse { error: { code: string; message: string } }
 export type StatusMesa = 'LIVRE' | 'OCUPADA' | 'RESERVADA' | 'MANUTENCAO';
+export interface CriarMesaInput { numero: number }
+export type AlterarMesaInput = { numero: number } | { manutencao: boolean };
 export type StatusComanda = 'ABERTA' | 'EM_CONSUMO' | 'CONTA_SOLICITADA' | 'PAGA' | 'FECHADA';
 // null somente para cadastros anteriores à inclusão do telefone.
 export interface ClienteDto { idCliente: number; nome: string; cpf: string; telefone: string | null }

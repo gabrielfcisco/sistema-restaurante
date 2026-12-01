@@ -1,4 +1,6 @@
-# Sprint 5 — preparação das US-27 a US-30
+# Sprint 5 — US-27 a US-30
+
+Adição de 30/11/2026: [EXTRA-01 — Gerenciar mesas](historia-extra-mesas.md), fora das quatro histórias e dos 48 pontos originais, com pontuação a definir.
 
 Preparação autorizada em 28/11/2026. Escopo solicitado: as quatro histórias restantes, **48 pontos**. Em 30/11/2026, o responsável pediu explicitamente a implementação funcional das quatro histórias, avançando além da etapa de preparação. O estado entregue está registrado ao final deste documento; não aplicar a migration em banco operacional ou desconhecido.
 
@@ -127,6 +129,16 @@ Instruções de continuidade: `.agents/agents/api-sprint5.md` e AGENTS dos módu
 - **US-27/29:** formulário e persistência existentes de Produtos foram mantidos; a API agora rejeita preço zero/negativo e a tela informa o mínimo de R$ 0,01. A confirmação de pedido já revalida disponibilidade no servidor, inclusive quando o item ficou indisponível com o carrinho aberto.
 - **US-28:** Administração habilita Comandas, com consulta agregada pela API, total parcial dos itens confirmados por snapshots de preço, mesas distintas e atualização/reconciliação a cada cinco segundos. A tela mostra carregamento, vazio e falha de API.
 - **US-30:** Administração habilita Relatórios. A API considera somente comandas pagas e filtra pela data do pagamento, em dias de `America/Sao_Paulo`; agrega unidades e consumo pelos preços históricos, sem taxas. Filtros usam classificação histórica e os registros antigos sem classificação aparecem como “Histórico não registrado”.
-- **Persistência:** migration incremental `20261130000000_sprint5_historico_produtos` acrescenta snapshots anuláveis de chave/nome de categoria e setor em `ItemPedido`; novos itens os recebem na transação de confirmação. A migration não faz backfill e não foi aplicada a nenhum banco.
+- **Persistência:** migration incremental `20261130000000_sprint5_historico_produtos` acrescenta snapshots anuláveis de chave/nome de categoria e setor em `ItemPedido`; novos itens os recebem na transação de confirmação. A migration não faz backfill; foi validada em bancos descartáveis durante a revisão.
 - **Rotas:** `GET /administracao/comandas`; `GET /administracao/relatorios/produtos?inicio=YYYY-MM-DD&fim=YYYY-MM-DD&categoria=...&setor=...`.
-- **Verificação:** não executada. A instalação disponível é Node 20.17, abaixo do requisito do projeto (22.12+), e as dependências do monorepo não estão instaladas. `npm run db:generate`, `npm run check` e testes MySQL continuam pendentes.
+- **Verificação em 30/11/2026:** Node 24.21.0; `npm run check` com `RUN_MYSQL_TESTS=1` e URL local de testes passou: lint, tipos, 49 testes sem skips, builds de todos os apps e schema Prisma. As suítes criam e removem bancos descartáveis, sem aplicar migrations no banco operacional.
+
+## Revisão de aceite — 30/11/2026
+
+- US-27/29: edição e exclusão de produtos, atualização no tablet, validação de preço positivo e preservação do consumo anterior conferidos nos testes de integração e Electron.
+- US-28: múltiplas comandas por mesa, total parcial, comanda sem consumo, status ativo e retirada após pagamento conferidos. Electron confirmou a reconciliação automática após quitação.
+- US-30: quantidades/valores, filtros históricos separados e combinados, produto excluído/reclassificado, legado sem classificação, exclusão de comandas não pagas, taxas fora do consumo e limites de meia-noite de São Paulo conferidos com dados conhecidos. Datas inválidas são rejeitadas.
+- Corrigidos o período apresentado (usa o resultado consultado) e a identidade das linhas quando há renomeação de produto. Fixture de categorias passou a definir explicitamente os nomes esperados.
+- `npm run test:sprint4:desktop` ampliado para Comandas/Relatórios: passou com banco/API descartáveis, incluindo relatório de R$ 99,80 sem as taxas do pagamento de R$ 110,89, legado e filtro sem vendas. Capturas de Comandas e Relatórios revisadas; relatório também verificado em 760 px, sem overflow horizontal.
+- `node scripts/test-mesas-desktop.mjs`: passou, incluindo cadastro, duplicidade, renumeração, manutenção, bloqueios, exclusão e mapa da recepção. EXTRA-01 permanece fora dos 48 pontos originais.
+- Nenhuma lacuna impeditiva de aceite identificada nas quatro histórias. Outros ambientes precisam aplicar as migrations pendentes em destino conhecido e gerar o cliente Prisma antes de iniciar a API.

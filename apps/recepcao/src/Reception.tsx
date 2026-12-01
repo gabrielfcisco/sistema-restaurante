@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, createApiClient } from '@restaurante/api-client';
 import { cpfValido, mascararCpf, normalizarCpf, type AtendimentoDto, type ClienteDto, type MesaDto, type MesaDetalheDto } from '@restaurante/contracts';
-import { AppShell, Button } from '@restaurante/ui';
+import { AppShell, Button, MapaMesas } from '@restaurante/ui';
+import '@restaurante/ui/mesas.css';
 const api = createApiClient(import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:3333/api');
-const labels = { LIVRE: 'Livre', OCUPADA: 'Ocupada', RESERVADA: 'Reservada', MANUTENCAO: 'Manutenção' };
 const message = (error: unknown) => error instanceof Error ? error.message : 'Não foi possível concluir a operação.';
 export function Reception() {
   const [cpf, setCpf] = useState(''), [nome, setNome] = useState('');
@@ -88,10 +88,8 @@ export function Reception() {
         {mesa?.status === 'OCUPADA' && !atendimento && <label className="checkbox"><input type="checkbox" checked={confirmar} disabled={busy} onChange={e => { setConfirmar(e.target.checked); chave.current = crypto.randomUUID(); }} />Confirmo incluir outro cliente nesta mesa ocupada.</label>}
         <Button className="wide" disabled={busy || !!atendimento || !cliente || !mesa || !/^[0-9]{5}$/.test(codigoCartao) || (mesa.status === 'OCUPADA' && !confirmar) || mesa.status === 'MANUTENCAO'} onClick={() => void abrir()}>{busy ? 'Processando…' : 'Abrir comanda'}</Button>
       </section>
-      <section className="panel"><p className="eyebrow">02 / Salão</p><h2>Mapa de mesas</h2><div className="legend">{Object.entries(labels).map(([s, label]) => <span key={s}><i className={'dot ' + s.toLowerCase()} />{label}</span>)}</div>
-        <div className="table-grid">{mesas.map(m => <button key={m.idMesa} className={'table-card ' + m.status.toLowerCase() + (mesaId === m.idMesa ? ' selected' : '')} aria-pressed={mesaId === m.idMesa} disabled={busy || !!atendimento || m.status === 'MANUTENCAO'} onClick={() => { setMesaId(m.idMesa); setConfirmar(false); setDetalhe(null); setConfirmarLiberacao(false); chave.current = crypto.randomUUID(); }}>
-          <span className="table-drawing"><span className="chair top" aria-hidden="true" /><span className="chair right" aria-hidden="true" /><span className="chair bottom" aria-hidden="true" /><span className="chair left" aria-hidden="true" /><span className="table-top"><span className="table-number"><span className="sr-only">Mesa </span>{String(m.numero).padStart(2, '0')}</span><span className="table-status">{labels[m.status]}</span></span></span><small>{m.comandasAtivas} {m.comandasAtivas === 1 ? 'comanda ativa' : 'comandas ativas'}</small>
-        </button>)}</div>
+      <section className="panel"><p className="eyebrow">02 / Salão</p><h2>Mapa de mesas</h2>
+        <MapaMesas mesas={mesas} selecionada={mesaId} disabled={busy || !!atendimento} bloquearManutencao onSelect={m => { setMesaId(m.idMesa); setConfirmar(false); setDetalhe(null); setConfirmarLiberacao(false); chave.current = crypto.randomUUID(); }} />
         {!mesas.length && <p>Nenhuma mesa carregada. Confira a conexão e o seed do banco.</p>}
         <p className="muted">Mesas livres e reservadas podem receber clientes. Mesas ocupadas exigem confirmação; manutenção bloqueia o atendimento.</p>
         {mesa && !atendimento && <div className="table-actions">

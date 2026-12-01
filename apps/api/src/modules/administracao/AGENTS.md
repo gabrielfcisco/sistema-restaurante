@@ -1,8 +1,10 @@
 # Categorias — US-19
 
-## Sprint 5 — preparação atual
+EXTRA-01 autorizada em 30/11/2026: `mesas.ts` centraliza cadastro, renumeração, manutenção e exclusão lógica de mesas. Consultar `docs/historia-extra-mesas.md`. Usar lock da mesa compartilhado com abertura, rejeitar qualquer comanda ativa e preservar histórico; não remover fisicamente mesas nem reutilizar número excluído.
 
-Consultar `docs/sprint-05.md` na raiz antes de trabalhar em US-27/28/29/30. `produtos.ts` já implementa gestão completa; reaproveitar. Comandas abertas e desempenho serão consultas da administração. Classificação de relatório vem de snapshots históricos de novos itens; não reconstruir legado pelo Produto. A preparação não implementa rotas. Decisões de Sprint 5 e ajustes de 26/11 prevalecem sobre restrições históricas abaixo.
+## Sprint 5 — implementada
+
+Consultar `docs/sprint-05.md` na raiz antes de trabalhar em US-27/28/29/30. `produtos.ts` já implementa gestão completa; reaproveitar. Comandas abertas e desempenho são consultas da administração em `produtos.ts`. Classificação de relatório vem de snapshots históricos de novos itens; não reconstruir legado pelo Produto. Rotas e validações estão implementadas; consultar a seção de entrega da sprint. Decisões de Sprint 5 e ajustes de 26/11 prevalecem sobre restrições históricas abaixo.
 
 **Estado em 25/11/2026:** US-20/22/23/24/25/26 implementadas. O estado e contratos finais ao fim de `docs/sprint-04.md` (na raiz) prevalecem sobre as notas históricas de preparação abaixo. Preservar as regras e restrições de escopo.
 

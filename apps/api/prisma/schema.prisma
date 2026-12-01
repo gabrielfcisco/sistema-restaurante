@@ -57,6 +57,7 @@ model Mesa {
   idMesa   Int        @id @default(autoincrement()) @map("id_mesa") @db.UnsignedInt
   numero   Int        @unique(map: "uq_mesa_numero") @db.UnsignedInt
   status   StatusMesa @default(LIVRE)
+  excluidaEm DateTime? @map("excluida_em") @db.DateTime(3)
   comandas Comanda[]
   dispositivos DispositivoMesa[]
   chamados Chamada[]

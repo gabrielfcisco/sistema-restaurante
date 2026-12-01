@@ -1,5 +1,9 @@
 # Contratos da API — Sprint 01
 
+## EXTRA-01 — gestão de mesas
+
+`GET/POST /administracao/mesas` e `PATCH/DELETE /administracao/mesas/:idMesa` implementados. Cadastro recebe `{numero}`, edição recebe `{numero}` ou `{manutencao:boolean}`. Exclusão lógica preserva histórico. Comandas ativas bloqueiam edição/exclusão; mesas excluídas não aparecem nas consultas operacionais. Contratos, erros e limites em [história extra](historia-extra-mesas.md).
+
 ## Sprint 5 — contratos implementados
 
 Critérios e decisões estão em [sprint-05.md](sprint-05.md). US-27/29 reutilizam Produtos e validam preço maior que zero. US-28/30 acrescentam as consultas documentadas ao fim deste arquivo. A migration de classificação histórica ainda não foi aplicada a banco.

@@ -60,13 +60,13 @@ export class PrismaSprintService implements SprintService {
   async mesaDispositivo(token: string, idMesaInicial: number) {
     const vinculo = await this.db().dispositivoMesa.findUnique({ where: { tokenHash: hash(token) }, include: { mesa: true } });
     const mesa = vinculo?.mesa ?? await this.db().mesa.findUnique({ where: { idMesa: idMesaInicial } });
-    exigir(mesa, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
+    exigir(mesa && !mesa.excluidaEm, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
     return { idMesa: mesa.idMesa, numero: mesa.numero };
   }
 
   async configurarDispositivo(token: string, numero: number) {
     const mesa = await this.db().mesa.findUnique({ where: { numero } });
-    exigir(mesa, 404, 'MESA_INEXISTENTE', 'Não existe mesa com este número.');
+    exigir(mesa && !mesa.excluidaEm, 404, 'MESA_INEXISTENTE', 'Não existe mesa com este número.');
     await this.db().dispositivoMesa.upsert({ where: { tokenHash: hash(token) },
       create: { tokenHash: hash(token), idMesa: mesa.idMesa }, update: { idMesa: mesa.idMesa } });
     return { idMesa: mesa.idMesa, numero: mesa.numero };
@@ -85,7 +85,9 @@ export class PrismaSprintService implements SprintService {
   private async bloquearMesa(tx: Prisma.TransactionClient, idMesa: number) {
     const rows = await tx.$queryRaw<{ id_mesa: number }[]>`SELECT id_mesa FROM mesa WHERE id_mesa = ${idMesa} FOR UPDATE`;
     exigir(rows.length, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
-    return tx.mesa.findUniqueOrThrow({ where: { idMesa } });
+    const mesa = await tx.mesa.findUniqueOrThrow({ where: { idMesa } });
+    exigir(!mesa.excluidaEm, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
+    return mesa;
   }
   async buscarCliente(cpf: string) {
     const cliente = await this.db().cliente.findUnique({ where: { cpf } });
@@ -101,14 +103,14 @@ export class PrismaSprintService implements SprintService {
     }
   }
   async listarMesas(): Promise<MesaDto[]> {
-    const mesas = await this.db().mesa.findMany({ orderBy: { numero: 'asc' }, include: { _count: { select: { comandas: { where: filtroAtivo } } } } });
-    return mesas.map(({ _count, ...mesa }) => ({ ...mesa, comandasAtivas: _count.comandas }));
+    const mesas = await this.db().mesa.findMany({ where: { excluidaEm: null }, orderBy: { numero: 'asc' }, include: { _count: { select: { comandas: { where: filtroAtivo } } } } });
+    return mesas.map(mesa => ({ idMesa: mesa.idMesa, numero: mesa.numero, status: mesa.status, comandasAtivas: mesa._count.comandas }));
   }
   async detalheMesa(idMesa: number): Promise<MesaDetalheDto> {
     const mesa = await this.db().mesa.findUnique({ where: { idMesa }, include: {
       comandas: { where: filtroAtivo, orderBy: { idComanda: 'asc' }, include: { cliente: true, cartao: true } }
     } });
-    exigir(mesa, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
+    exigir(mesa && !mesa.excluidaEm, 404, 'MESA_INEXISTENTE', 'Mesa não encontrada.');
     return { idMesa, numero: mesa.numero, status: mesa.status, comandasAtivas: mesa.comandas.length,
       atendimentos: mesa.comandas.map(c => ({ idComanda: c.idComanda, nomeCliente: c.cliente.nome,
         cpfMascarado: `***.${c.cliente.cpf.slice(3, 6)}.${c.cliente.cpf.slice(6, 9)}-**`, codigoCartao: c.cartao?.codigo ?? null })) };
@@ -186,7 +188,7 @@ export class PrismaSprintService implements SprintService {
       401, 'SESSAO_INVALIDA', 'Sessão ausente, expirada ou revogada.');
     const c = session.comanda;
     exigir(ativos.some(status => status === c.status) && c.dataFechamento === null
-      && c.vinculoAtivo && c.vinculoAtivo.idCartao === c.idCartao && c.cartao && c.mesa.status === 'OCUPADA',
+      && c.vinculoAtivo && c.vinculoAtivo.idCartao === c.idCartao && c.cartao && !c.mesa.excluidaEm && c.mesa.status === 'OCUPADA',
       401, 'SESSAO_INVALIDA', 'Atendimento encerrado ou alterado. Identifique seu cartão novamente.');
     return { expiraEm: session.expiraEm.toISOString(), idComanda: c.idComanda, codigoCartao: c.cartao.codigo,
       idMesa: c.idMesa, numeroMesa: c.mesa.numero, nomeCliente: c.cliente.nome };

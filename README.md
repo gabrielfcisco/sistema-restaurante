@@ -1,5 +1,7 @@
 # Sistema de restaurante — Grupo 9
 
+**História extra — Mesas:** Administração oferece mapa compartilhado com a recepção, cadastro, edição do número, manutenção e exclusão com histórico preservado. Mesas com comandas abertas não podem ser alteradas/excluídas. [Critérios, execução e testes](docs/historia-extra-mesas.md). Nos outros ambientes, conferir o banco e aplicar `db:deploy`, gerar o cliente com `db:generate` e reiniciar a API.
+
 **Sprint 5 implementada — 30/11/2026:** US-27/28/29/30 (48 pontos). Administração inclui gestão de produtos com preço mínimo, acompanhamento de comandas abertas e relatório de desempenho sobre comandas pagas. [Critérios, contratos e migration](docs/sprint-05.md) e [referências visuais](docs/figma-sprint-05.md). A migration incremental aguarda aplicação somente em banco de desenvolvimento conhecido.
 
 **Sprint 4 finalizada em 26/11/2026:** US-20/22/23/24/25/26 (50 pontos), com produtos/setor, fechamento, caixa, pré-conta, taxas, pagamentos e liberação da mesa. Consulte [contratos, migration e execução](docs/sprint-04.md#entrega-funcional--25112026).

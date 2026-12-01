@@ -1,5 +1,7 @@
 # Banco — Sprint 01
 
+EXTRA-01: migration `20261130010000_gestao_mesas_extra` acrescenta `mesa.excluida_em` anulável, sem remover registros. Números continuam únicos, inclusive após exclusão. Aplicada ao banco local conhecido em 30/11/2026; não aplicada a banco compartilhado. Ver [gestão de mesas](historia-extra-mesas.md).
+
 ## Sprint 5 — classificação histórica de produtos
 
 Conforme [sprint-05.md](sprint-05.md), a migration incremental `20261130000000_sprint5_historico_produtos` adiciona categoria histórica (chave/nome) e setor anuláveis em `ItemPedido`, além de índice em `Pagamento.pagoEm`. Novos itens recebem classificação na confirmação. Itens anteriores não têm backfill e aparecem como “Histórico não registrado”. A migration foi criada, mas não foi aplicada a nenhum banco. O relatório considera comandas pagas pela data do pagamento.

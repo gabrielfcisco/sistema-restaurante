@@ -3,6 +3,7 @@ import type { HealthResponse, ClienteDto, CriarClienteInput, MesaDto, AbrirAtend
 import type { CategoriaDto, AlterarCategoriaInput, MesaGarcomDto, ComandaGarcomDto } from '@restaurante/contracts';
 import type { AvisosContasDto, ContaResumoDto, ContaCaixaDto, CobrancaDto, CriarProdutoInput, ProdutoGestaoDto, FechamentoDto, FormaPagamento, PagamentoDto, PrecontaDto, TaxaInput } from '@restaurante/contracts';
 import type { PagamentoResumoDto, PagamentoDetalheDto, ComandasAbertasDto, RelatorioProdutosDto } from '@restaurante/contracts';
+import type { CriarMesaInput, AlterarMesaInput } from '@restaurante/contracts';
 export { acompanharContas } from './contas';
 export interface ApiRequest { path: string; method: string; body?: unknown; sessionToken?: string; idempotencyKey?: string }
 export interface ApiResult { status: number; data?: unknown }
@@ -89,6 +90,10 @@ export function createApiClient(baseUrl: string, transport?: ApiTransport) {
     buscarCliente: (cpf: string) => request<ClienteDto>('/clientes/busca', 'POST', { cpf }),
     criarCliente: (input: CriarClienteInput) => request<ClienteDto>('/clientes', 'POST', input),
     mesas: () => request<MesaDto[]>('/mesas'),
+    mesasGestao: () => request<MesaDto[]>('/administracao/mesas'),
+    criarMesa: (input: CriarMesaInput) => request<MesaDto>('/administracao/mesas', 'POST', input),
+    alterarMesa: (id: number, input: AlterarMesaInput) => request<MesaDto>('/administracao/mesas/' + id, 'PATCH', input),
+    excluirMesa: (id: number) => request<void>('/administracao/mesas/' + id, 'DELETE'),
     detalheMesa: (id: number) => request<MesaDetalheDto>('/mesas/' + id),
     reservar: (id: number) => request<MesaDto>('/mesas/' + id + '/reservar', 'POST'),
     liberar: (id: number) => request<LiberarMesaDto>('/mesas/' + id + '/liberar', 'POST'),

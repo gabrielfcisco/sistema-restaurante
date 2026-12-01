@@ -4,12 +4,12 @@ import type { CategoriaDto } from '@restaurante/contracts';
 import { Produtos } from './Produtos';
 import { Comandas } from './Comandas';
 import { Relatorios } from './Relatorios';
+import { Mesas } from './Mesas';
 
 const api = createApiClient(import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:3333/api');
 const navigation = [
-  { label: 'Visão geral', icon: '◫', enabled: false },
   { label: 'Comandas', icon: '⌘', enabled: true },
-  { label: 'Mesas', icon: '▦', enabled: false },
+  { label: 'Mesas', icon: '▦', enabled: true },
   { label: 'Categorias', icon: '▤', enabled: true },
   { label: 'Produtos', icon: '⬡', enabled: true },
   { label: 'Relatórios', icon: '▥', enabled: true }
@@ -61,7 +61,7 @@ export function App() {
   return <div className="admin-app">
     <header className="admin-topbar">
       <div className="admin-brand"><span className="admin-mark" aria-hidden="true">M</span><h1>Administração</h1></div>
-      <span className="story-badge">{pagina === 'Categorias' ? 'US-19 · Categorias' : pagina === 'Produtos' ? 'US-27/29 · Produtos' : pagina === 'Comandas' ? 'US-28 · Comandas' : 'US-30 · Relatórios'}</span>
+      {/* <span className="story-badge">{pagina === 'Mesas' ? 'Extra · Mesas' : pagina === 'Categorias' ? 'US-19 · Categorias' : pagina === 'Produtos' ? 'US-27/29 · Produtos' : pagina === 'Comandas' ? 'US-28 · Comandas' : 'US-30 · Relatórios'}</span> */}
     </header>
 
     <div className="admin-layout">
@@ -73,7 +73,7 @@ export function App() {
       </aside>
 
       <main className="admin-main" id={pagina.toLowerCase()}>
-        {pagina === 'Produtos' ? <Produtos categorias={categories} /> : pagina === 'Comandas' ? <Comandas /> : pagina === 'Relatórios' ? <Relatorios categorias={categories} /> : <>
+        {pagina === 'Mesas' ? <Mesas /> : pagina === 'Produtos' ? <Produtos categorias={categories} /> : pagina === 'Comandas' ? <Comandas /> : pagina === 'Relatórios' ? <Relatorios categorias={categories} /> : <>
         <div className="page-heading"><div><p className="eyebrow">Cardápio</p><h2>Categorias</h2><p>Organize as categorias exibidas no cardápio do cliente.</p></div><button className="acao new-category" disabled={busy} onClick={() => { setExclusao(null); setConfirmar(null); setForm({ nome: '', ativo: true }); setMessage(''); }}><span aria-hidden="true">＋</span> Nova categoria</button></div>
         <button className="acao acao-secundaria" disabled={loading || busy} onClick={() => void carregar()}>Atualizar categorias</button>
         {loading && <p role="status">Carregando categorias…</p>}

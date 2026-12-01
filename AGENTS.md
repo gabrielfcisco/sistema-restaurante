@@ -1,5 +1,9 @@
 # Desenvolvimento — Sistema Restaurante (Grupo 9)
 
+## História extra — gestão de mesas
+
+EXTRA-01 autorizada em 30/11/2026. Leia `docs/historia-extra-mesas.md`. Administração cadastra, renumera, coloca/retira manutenção e exclui mesas logicamente. Bloquear mudanças com comandas ativas e preservar histórico. Números excluídos permanecem reservados; não inverter numeração. Mapa compartilhado em `packages/ui`. A migration incremental `20261130010000_gestao_mesas_extra` foi aplicada somente ao banco local conhecido.
+
 ## Sprint 5 — implementada em 30/11/2026
 
 US-27/28/29/30 (48 pontos) foram implementadas por solicitação explícita em 30/11/2026, além da preparação autorizada em 28/11. Leia `docs/sprint-05.md`, `docs/figma-sprint-05.md` e `.agents/agents/api-sprint5.md` para critérios, contratos e verificações. Reutilizar produtos existentes; US-28/30 ficam na Administração. A migration `20261130000000_sprint5_historico_produtos` é incremental e não foi aplicada a banco algum.

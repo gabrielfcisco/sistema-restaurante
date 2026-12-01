@@ -31,6 +31,8 @@ test('MySQL Sprint 4/5: produtos, comandas abertas, relatório, fechamento e pag
     let seq = 10000;
     async function abrir() { const codigo = String(seq++); const a = await sprint.abrir({ idMesa: mesa.idMesa, idCliente: cliente.idCliente, codigoCartao: codigo, confirmarMesaOcupada: true }, 'sprint04-abertura-' + codigo); return { id: a.dto.idComanda, s: await sprint.acessar(codigo, mesa.idMesa) }; }
     const a = await abrir(), b = await abrir();
+    await db.categoria.update({ where: { idCategoria: 'PRATO' }, data: { nome: 'Prato' } });
+    await db.categoria.update({ where: { idCategoria: 'BEBIDA' }, data: { nome: 'Bebida' } });
     const produto = await produtos.criar({ nome: 'Prato', descricao: 'Descrição', preco: 0.05, categoria: 'PRATO', setor: 'COZINHA', ativo: true });
     const bebida = await produtos.criar({ nome: 'Bebida', descricao: null, preco: 12.35, categoria: 'BEBIDA', setor: 'BAR', ativo: true });
     const novoPedido = (id: number, token: string, idProduto = produto.idProduto) => sprint.confirmarPedido(id, { itens: [{ idProduto, quantidade: 1 }] }, token, 'pedido-sprint04-' + randomBytes(8).toString('hex'));
@@ -195,6 +197,29 @@ test('MySQL Sprint 4/5: produtos, comandas abertas, relatório, fechamento e pag
       const detalhe = await caixa.pagamento(pagamento.idPagamento); assert.equal(detalhe.preconta.total, 10); assert.equal(detalhe.preconta.itens.at(-1)!.nomeProduto, 'Produto original');
       assert.ok((await caixa.pagamentos(pagamento.idPagamento)).every(x => x.idPagamento < pagamento.idPagamento));
       await assert.rejects(caixa.pagamento(4294967295), { code: 'PAGAMENTO_INEXISTENTE' });
+    });
+    await t.test('Sprint 5: período pelo pagamento, limites locais, filtros históricos e legado', async () => {
+      await db!.pagamento.updateMany({ data: { pagoEm: new Date('2026-11-15T02:59:59.999Z') } });
+      assert.equal((await produtos.desempenho('2026-11-15', '2026-11-15')).totalQuantidade, 0);
+      await db!.pagamento.updateMany({ data: { pagoEm: new Date('2026-11-15T03:00:00.000Z') } });
+      const esperado = await db!.itemPedido.findMany({ where: { pedido: { comanda: { status: 'PAGA' } } } });
+      const relatorio = await produtos.desempenho('2026-11-15', '2026-11-15');
+      assert.equal(relatorio.totalQuantidade, esperado.reduce((n, i) => n + i.quantidade, 0));
+      assert.equal(relatorio.totalConsumo, esperado.reduce((n, i) => n + Math.round(Number(i.precoUnitario) * 100) * i.quantidade, 0) / 100);
+      assert.ok(relatorio.produtos.some(p => p.nomeProduto === 'Produto original' && p.categoria === 'PRATO'));
+      const combinado = await produtos.desempenho('2026-11-15', '2026-11-15', 'PRATO', 'COZINHA');
+      assert.ok(combinado.produtos.every(p => p.categoria === 'PRATO' && p.setor === 'COZINHA'));
+      const legado = esperado.find(i => i.quantidade > 0)!;
+      await db!.itemPedido.update({ where: { idItem: legado.idItem }, data: { categoriaHistorica: null, nomeCategoriaHistorica: null, setorHistorico: null } });
+      const comLegado = await produtos.desempenho('2026-11-15', '2026-11-15');
+      assert.equal(comLegado.totalQuantidade, relatorio.totalQuantidade);
+      assert.ok(comLegado.produtos.some(p => p.categoria === null && p.setor === null));
+      assert.ok((await produtos.desempenho('2026-11-15', '2026-11-15', 'PRATO')).produtos.every(p => p.categoria === 'PRATO'));
+      await db!.pagamento.updateMany({ data: { pagoEm: new Date('2026-11-16T02:59:59.999Z') } });
+      assert.equal((await produtos.desempenho('2026-11-15', '2026-11-15')).totalQuantidade, relatorio.totalQuantidade);
+      await db!.pagamento.updateMany({ data: { pagoEm: new Date('2026-11-16T03:00:00.000Z') } });
+      assert.equal((await produtos.desempenho('2026-11-15', '2026-11-15')).totalQuantidade, 0);
+      for (const [inicio, fim] of [['2026-02-30', '2026-03-01'], ['2026-11-16', '2026-11-15'], ['', '2026-11-15']]) await assert.rejects(produtos.desempenho(inicio, fim), { code: 'PERIODO_INVALIDO' });
     });
   } finally { await db?.$disconnect(); if (created) await connection.query('DROP DATABASE ' + database); await connection.end(); }
 });
