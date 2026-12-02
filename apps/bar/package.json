@@ -29,7 +29,13 @@
     "appId": "br.grupo9.restaurante.bar",
     "productName": "Restaurante Bar",
     "asar": true,
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"]
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ]
   }
 }

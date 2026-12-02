@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import globals from 'globals';
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/release/**', '**/generated/**', 'legacy/**'] },
+  { ignores: ['**/dist/**', '**/release/**', '**/generated/**', '**/android/**', 'legacy/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { files: ['apps/garcom/public/sw.js'], languageOptions: { globals: globals.serviceworker } },

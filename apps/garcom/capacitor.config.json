@@ -1,0 +1,12 @@
+{
+  "appId": "br.grupo9.restaurante.garcom",
+  "appName": "Restaurante Garçom",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -13,8 +13,10 @@
     "package": "npm run build && electron-builder --dir"
   },
   "dependencies": {
-    "@restaurante/desktop": "0.1.0",
+    "@capacitor/android": "9.0.0",
+    "@capacitor/core": "9.0.0",
     "@restaurante/api-client": "0.1.0",
+    "@restaurante/desktop": "0.1.0",
     "@restaurante/ui": "0.1.0",
     "jsqr": "^1.4.0",
     "react": "^19.2.8",

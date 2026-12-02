@@ -1,5 +1,2 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App';
-import '@restaurante/ui/styles.css';
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+import { iniciarAplicativo } from '@restaurante/api-client/instalacao';
+void iniciarAplicativo('bar', () => import('./render'), import.meta.env.DEV);

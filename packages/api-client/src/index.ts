@@ -17,7 +17,7 @@ export class ApiError extends Error {
   constructor(public code: string, message: string, public status = 0) { super(message); }
 }
 export function createApiClient(baseUrl: string, transport?: ApiTransport) {
-  const base = baseUrl.replace(/\/$/, '');
+  const base = (typeof window !== 'undefined' && window.restauranteApiUrl || baseUrl).replace(/\/$/, '');
   const send = transport ?? (typeof window !== 'undefined' ? window.restaurante?.request : undefined);
   async function request<T>(path: string, method = 'GET', body?: unknown, sessionToken?: string, idempotencyKey?: string): Promise<T> {
     let result: ApiResult;

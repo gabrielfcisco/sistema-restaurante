@@ -5,10 +5,12 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./operacao": "./src/operacao.ts"
+    "./operacao": "./src/operacao.ts",
+    "./instalacao": "./src/instalacao.ts"
   },
   "dependencies": {
-    "@restaurante/contracts": "0.1.0"
+    "@restaurante/contracts": "0.1.0",
+    "@capacitor/core": "9.0.0"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

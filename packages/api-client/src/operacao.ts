@@ -7,6 +7,7 @@ export function ordenarFila(itens: ItemFilaDto[]) {
   return [...itens].sort((a, b) => Date.parse(a.dataHora) - Date.parse(b.dataHora) || a.idPedido - b.idPedido || a.idItem - b.idItem);
 }
 export function criarClienteOperacional(baseUrl: string, setor: SetorOperacional | 'GARCOM') {
+  baseUrl = typeof window !== 'undefined' && window.restauranteApiUrl || baseUrl;
   const api = createApiClient(baseUrl);
   const listar = () => setor === 'GARCOM' ? api.itensProntos() : api.fila(setor);
   function validar(itens: ItemFilaDto[]) {

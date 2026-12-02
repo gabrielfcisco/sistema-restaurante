@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, createApiClient } from '@restaurante/api-client';
+import { abrirConexaoMesa } from '@restaurante/api-client/instalacao';
 import type { CategoriaCardapio, CategoriaDto, ExtratoComandaDto, ItemCarrinhoDto, PedidoConfirmadoDto, ProdutoResumoDto, SessaoMesaDto } from '@restaurante/contracts';
 import { AppShell, Button } from '@restaurante/ui';
 import { FORMAS_PAGAMENTO, type FormaPagamento } from '@restaurante/contracts';
@@ -105,13 +106,18 @@ export function TableAccess() {
     stopCamera.current?.();
   }, []);
 
-  async function acessar(value: string) {
+  async function acessar(value: string, origem: 'manual' | 'qr' = 'manual') {
     if (locked.current) return;
     locked.current = true;
     stop();
     setBusy(true);
     setError('');
     try {
+      if (origem === 'qr' && value.trim() === 'admconexao') {
+        setCodigo('');
+        await abrirConexaoMesa();
+        return;
+      }
       if (value.trim() === 'adm1234') {
         const mesa = await api.mesaDispositivo();
         setMesaAtual(mesa.numero);
@@ -186,7 +192,7 @@ export function TableAccess() {
     try {
       if (!video.current) return;
       const cancel = await browserCamera.start(video.current, code => {
-        if (current === generation.current) void acessar(code);
+        if (current === generation.current) void acessar(code, 'qr');
       });
       if (current !== generation.current) cancel();
       else stopCamera.current = cancel;

@@ -1,0 +1,15 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+const root = process.env.RESTAURANTE_DATA_DIR;
+if (!root) throw new Error('Diretório de dados não configurado.');
+const config = JSON.parse((await readFile(join(root, 'servidor.json'), 'utf8')).replace(/^\uFEFF/, ''));
+if (config.installation !== 'restaurante-grupo9-v1') throw new Error('Instalação inválida.');
+process.env.DATABASE_URL = config.databaseUrl;
+process.env.DATABASE_RSA_PUBLIC_KEY = join(root, 'mysql/public_key.pem');
+process.env.RECEPCAO_API_TOKEN = config.recepcaoToken;
+process.env.MESA_DEVICE_TOKENS = JSON.stringify(config.mesas);
+process.env.RESTAURANTE_ASSETS_DIR = join(root, 'assets');
+process.env.HOST = '0.0.0.0';
+process.env.PORT = String(config.port);
+process.env.CORS_ORIGINS = 'http://localhost,https://localhost,capacitor://localhost';
+await import('./api/server.js');

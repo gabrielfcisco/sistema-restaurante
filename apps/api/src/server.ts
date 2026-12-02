@@ -8,6 +8,10 @@ const app = createApp(async () => { await getPrisma().$queryRaw`SELECT 1`; });
 const server = app.listen(port, host, () => console.log('API disponível em http://' + host + ':' + port + '/api'));
 server.on('error', error => { console.error(error.message); process.exitCode = 1; });
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-  process.once(signal, () => { server.close(() => { void disconnectDatabase(); }); });
+  process.once(signal, () => {
+    server.close(() => { void disconnectDatabase(); });
+    // Streams SSE não devem impedir a parada do serviço Windows.
+    server.closeAllConnections();
+  });
 }
 

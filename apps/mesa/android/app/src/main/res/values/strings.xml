@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Restaurante Mesa</string>
+    <string name="title_activity_main">Restaurante Mesa</string>
+    <string name="package_name">br.grupo9.restaurante.mesa</string>
+    <string name="custom_url_scheme">br.grupo9.restaurante.mesa</string>
+</resources>

@@ -1,3 +1,4 @@
+export { installConfigBridge, configuredApi } from './instalacao.mjs';
 import { app, ipcMain } from 'electron';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,16 +14,18 @@ export async function installApiBridge(window, profile, appDirectory, trustedUrl
     ? await readDefaultPanelConfig(configPath) : null);
   const trusted = event => event.sender === window.webContents && event.senderFrame === window.webContents.mainFrame && trustedUrl(event.senderFrame.url);
   ipcMain.removeHandler('restaurante:painel');
-  if (operational || profile === 'mesa') ipcMain.handle('restaurante:painel', event => {
-    if (!trusted(event) || !config) throw new Error('Configuração do painel indisponível.');
-    return { apiUrl: config.apiUrl };
+  if (operational || profile === 'mesa') ipcMain.handle('restaurante:painel', async event => {
+    if (!trusted(event)) throw new Error('Origem inválida.');
+    const current = await readDesktopConfig(configPath, profile) ?? config;
+    if (!current) throw new Error('Configuração do painel indisponível.');
+    return { apiUrl: current.apiUrl };
   });
   ipcMain.removeHandler('restaurante:api');
   ipcMain.handle('restaurante:api', async (event, value) => {
     if (!trusted(event)) {
       return { status: 403, data: { error: { code: 'ORIGEM_NEGADA', message: 'Origem não autorizada.' } } };
     }
-    return desktopRequest(profile, config, value);
+    return desktopRequest(profile, await readDesktopConfig(configPath, profile) ?? config, value);
   });
 }
 async function readDefaultPanelConfig(path) {

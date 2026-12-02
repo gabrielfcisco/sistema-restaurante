@@ -29,7 +29,13 @@
     "appId": "br.grupo9.restaurante.cozinha",
     "productName": "Restaurante Cozinha",
     "asar": true,
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"]
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ]
   }
 }

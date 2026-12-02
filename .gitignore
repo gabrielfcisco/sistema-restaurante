@@ -12,3 +12,9 @@ apps/api/src/generated/
 .DS_Store
 .next/
 assets/cardapio/uploads/
+.tools/
+*.jks
+*.keystore
+**/android/local.properties
+**/android/.gradle/
+**/android/**/build/

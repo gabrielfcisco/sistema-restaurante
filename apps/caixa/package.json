@@ -17,7 +17,8 @@
     "react-dom": "^19.2.8",
     "@restaurante/ui": "0.1.0",
     "@restaurante/api-client": "0.1.0",
-    "@restaurante/contracts": "0.1.0"
+    "@restaurante/contracts": "0.1.0",
+    "@restaurante/desktop": "0.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

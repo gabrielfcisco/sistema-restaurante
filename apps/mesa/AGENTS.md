@@ -1,5 +1,9 @@
 # Módulo Mesa — Grupo 9
 
+## Configuração de conexão — 02/12/2026
+
+Não exibir botão Conexão na Mesa. Após a instalação inicial, abrir o diálogo compartilhado de conexão somente quando o leitor de QR receber `admconexao`. Interceptar localmente antes da autenticação de cartão, parar a câmera e não consultar a API para esse comando (deve funcionar com servidor indisponível). A digitação manual não aciona esse comando. Preservar `adm1234` para troca de mesa e o botão Conexão dos demais aplicativos. O QR é um atalho administrativo local, não um novo mecanismo de autenticação de funcionários.
+
 **Estado em 25/11/2026:** US-20/22/23/24/25/26 implementadas. O estado e contratos finais ao fim de `docs/sprint-04.md` (na raiz) prevalecem sobre as notas históricas de preparação abaixo. Preservar as regras e restrições de escopo.
 
 Leia o `AGENTS.md` da raiz e as referências em `screenshots/` e Figma antes de alterar interface. Este app React/Vite/Electron é cliente HTTP; não importa banco, Prisma, segredos, Node ou internals de outros apps. Reutilize `ui`, `api-client` e `contracts`. Mantenha português e Electron seguro.

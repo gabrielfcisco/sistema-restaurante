@@ -1,5 +1,6 @@
 // Snapshot completo em cada conexão: os avisos são persistidos, não eventos efêmeros.
 export function acompanharContas<T>(base: string, path: '/caixa/eventos' | '/garcom/contas/eventos', update: (value: T) => void, conexao: (ok: boolean) => void) {
+  base = typeof window !== 'undefined' && window.restauranteApiUrl || base;
   let stopped = false, controller: AbortController | undefined, retry: ReturnType<typeof setTimeout> | undefined;
   const connect = async () => {
     controller = new AbortController(); conexao(false);

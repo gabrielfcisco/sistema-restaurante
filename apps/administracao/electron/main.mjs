@@ -1,3 +1,4 @@
+import { installConfigBridge } from '@restaurante/desktop';
 import { app, BrowserWindow } from 'electron';
 import { fileURLToPath } from 'node:url';
 
@@ -6,15 +7,16 @@ if (devUrl && (app.isPackaged || new URL(devUrl).origin !== 'http://localhost:51
 const entry = new URL('../dist/index.html', import.meta.url);
 
 function createWindow() {
-  const window = new BrowserWindow({
+  const window = new BrowserWindow({ show: process.env.RESTAURANTE_SMOKE !== "1",
     width: 1540,
     height: 980,
     minWidth: 960,
     minHeight: 700,
     title: 'Restaurante — Administração',
     autoHideMenuBar: true,
-    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true }
+    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)) }
   });
+  installConfigBridge(window, 'administracao', new URL('../', import.meta.url), url => devUrl ? new URL(url).origin === new URL(devUrl).origin : url === entry.href);
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event, url) => {
     if (devUrl ? new URL(url).origin !== new URL(devUrl).origin : url !== entry.href) event.preventDefault();

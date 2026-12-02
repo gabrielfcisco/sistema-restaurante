@@ -1,3 +1,4 @@
+import { installConfigBridge, configuredApi } from '@restaurante/desktop';
 import { app, BrowserWindow, dialog, ipcMain } from 'electron';
 import { fileURLToPath } from 'node:url';
 import { writeFile } from 'node:fs/promises';
@@ -17,7 +18,7 @@ ipcMain.handle('caixa:documento', async (event, value) => {
   if (!parent || event.senderFrame !== event.sender.mainFrame || (devUrl ? origin !== devUrl && origin !== devUrl + '/' : origin !== entry.href) || documentoOcupado || !value || !['pdf', 'imprimir'].includes(value.action) || !Number.isSafeInteger(value.idPreconta) || value.idPreconta < 1) throw new Error('Documento inválido.');
   documentoOcupado = true; let preview;
   try {
-    const r = await fetch(api.href + '/caixa/precontas/' + value.idPreconta, { redirect: 'error', signal: AbortSignal.timeout(12000) });
+    const r = await fetch((await configuredApi(new URL('../', import.meta.url), api.href)) + '/caixa/precontas/' + value.idPreconta, { redirect: 'error', signal: AbortSignal.timeout(12000) });
     // Somente snapshots persistidos da API configurada; nunca HTML enviado pelo renderer.
     if (!r.ok) throw new Error('Pré-conta indisponível.');
     const p = await r.json();
@@ -37,7 +38,7 @@ ipcMain.handle('caixa:documento', async (event, value) => {
 });
 
 function createWindow() {
-  const window = new BrowserWindow({
+  const window = new BrowserWindow({ show: process.env.RESTAURANTE_SMOKE !== "1",
     width: 1540,
     height: 980,
     minWidth: 960,
@@ -46,6 +47,7 @@ function createWindow() {
     autoHideMenuBar: true,
     webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, preload: fileURLToPath(new URL('./preload.cjs', import.meta.url)), additionalArguments: ['--caixa-api=' + encodeURIComponent(api.href)] }
   });
+  installConfigBridge(window, 'caixa', new URL('../', import.meta.url), url => devUrl ? new URL(url).origin === new URL(devUrl).origin : url === entry.href);
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event, url) => {
     if (devUrl ? new URL(url).origin !== new URL(devUrl).origin : url !== entry.href) event.preventDefault();

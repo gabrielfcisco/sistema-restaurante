@@ -1,5 +1,9 @@
 # Desenvolvimento — Sistema Restaurante (Grupo 9)
 
+## Distribuição — implementação autorizada
+
+Leia `docs/distribuicao-aplicativos.md` e `docs/instalacao.md`. Branch local `finalizacao-apps`: servidor/instaladores Windows e APKs Mesa/Garçom autorizados pelo responsável. Implementação em `packaging`, `packages/android` e scripts de distribuição. Login de funcionários e backup foram adiados; preservar código atual de troca de mesa e credenciais existentes. Não alterar banco operacional nem publicar automaticamente. Não confundir build/teste isolado com homologação dos instaladores em Windows limpo ou Android físico.
+
 ## História extra — gestão de mesas
 
 EXTRA-01 autorizada em 30/11/2026. Leia `docs/historia-extra-mesas.md`. Administração cadastra, renumera, coloca/retira manutenção e exclui mesas logicamente. Bloquear mudanças com comandas ativas e preservar histórico. Números excluídos permanecem reservados; não inverter numeração. Mapa compartilhado em `packages/ui`. A migration incremental `20261130010000_gestao_mesas_extra` foi aplicada somente ao banco local conhecido.

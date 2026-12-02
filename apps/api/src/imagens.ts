@@ -2,10 +2,10 @@ import express, { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { exigir } from './modules/validacao';
 
-export const diretorioImagens = fileURLToPath(new URL('../../../assets/cardapio/', import.meta.url));
+export const diretorioImagens = process.env.RESTAURANTE_ASSETS_DIR ? resolve(process.env.RESTAURANTE_ASSETS_DIR, 'cardapio') : fileURLToPath(new URL('../../../assets/cardapio/', import.meta.url));
 export async function validarImagem(path: unknown): Promise<string | null> {
   if (path === undefined || path === null) return null;
   exigir(typeof path === 'string' && /^cardapio\/uploads\/[0-9a-f-]{36}\.(png|jpg|webp)$/.test(path), 400, 'IMAGEM_INVALIDA', 'Selecione uma foto enviada pela administração.');
